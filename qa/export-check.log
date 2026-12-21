@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/unit-record-FitzpatrickClean-unit0-rho0.json"
+exit 0
+PASS unit record matches the site data and sealed unit file
+

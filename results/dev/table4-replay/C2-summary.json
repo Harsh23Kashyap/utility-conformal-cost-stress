@@ -1,0 +1,160 @@
+{
+ "candidate": "C2",
+ "probabilities_ids": [
+  "init_scores_fitzpatrick",
+  "init_scores_fitzpatrick_clean"
+ ],
+ "lambdas": [
+  0,
+  0.01
+ ],
+ "seed": 42,
+ "n_trials": 10,
+ "seconds": 0.95,
+ "cells": [
+  {
+   "dataset": "Fitzpatrick",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 86.9231441048035,
+   "sd_of_means": 8.891257137865763,
+   "mean_coverage": 0.9075109170305676,
+   "median_size": 43.980349344978166,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "Fitzpatrick",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.01,
+   "n_trials": 10,
+   "median_of_means": 77.2353711790393,
+   "sd_of_means": 1.2320021054908774,
+   "mean_coverage": 0.9072489082969432,
+   "median_size": 37.81091703056768,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "Fitzpatrick",
+   "fold": "test",
+   "method": "NeymanPearson",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 61.03755458515284,
+   "sd_of_means": 4.263841574426703,
+   "mean_coverage": 0.8992139737991266,
+   "median_size": 33.34497816593887,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "Fitzpatrick",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 84.94580419580419,
+   "sd_of_means": 7.365084568684766,
+   "mean_coverage": 0.9051573426573427,
+   "median_size": 43.27491258741259,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "Fitzpatrick",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.01,
+   "n_trials": 10,
+   "median_of_means": 77.2006118881119,
+   "sd_of_means": 1.2333467792852857,
+   "mean_coverage": 0.9082167832167831,
+   "median_size": 37.91739510489511,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "Fitzpatrick",
+   "fold": "validation",
+   "method": "NeymanPearson",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 59.56337412587413,
+   "sd_of_means": 4.679032685440148,
+   "mean_coverage": 0.8967657342657344,
+   "median_size": 32.641171328671334,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 31.44970760233918,
+   "sd_of_means": 2.653690817641887,
+   "mean_coverage": 0.8975438596491229,
+   "median_size": 17.236842105263158,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.01,
+   "n_trials": 10,
+   "median_of_means": 21.314619883040937,
+   "sd_of_means": 0.6428937260691886,
+   "mean_coverage": 0.8933333333333333,
+   "median_size": 10.93450292397661,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "test",
+   "method": "NeymanPearson",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 17.432748538011694,
+   "sd_of_means": 1.4115714051624504,
+   "mean_coverage": 0.9004678362573101,
+   "median_size": 10.18421052631579,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 32.08489461358313,
+   "sd_of_means": 1.9566429155181384,
+   "mean_coverage": 0.9072599531615925,
+   "median_size": 17.411007025761123,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.01,
+   "n_trials": 10,
+   "median_of_means": 21.375292740046838,
+   "sd_of_means": 0.6578110807653188,
+   "mean_coverage": 0.8956674473067917,
+   "median_size": 10.915690866510538,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "validation",
+   "method": "NeymanPearson",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 17.92330210772834,
+   "sd_of_means": 1.6737621705615433,
+   "mean_coverage": 0.9023419203747072,
+   "median_size": 10.045081967213115,
+   "trials_with_stale_calibration_costs": 9
+  }
+ ]
+}

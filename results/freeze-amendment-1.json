@@ -1,0 +1,15 @@
+{
+ "label": "amendment-1",
+ "sealed_at": "2026-12-14T09:35:41+0530",
+ "files": {
+  "AMENDMENT-1.md": "03e239a1b16f37347dbb29dca60b49811990c9ced90595bbe5297edc69327939",
+  "environment/pyproject.toml": "bb4b328e4b254244c426ab023ca1a25909d0809676f49f2b6fa6247b6d5866e0",
+  "environment/uv.lock": "ae08ea1667c3a097c6e60cf2c6e970c7e22b9f15bc9202b53c5f8466b59f2ba0",
+  "scripts/run_amendment.py": "1195ad3c290a96ab0439e9004d0bf4829a5b565389d34f0728454229c259bd08",
+  "src/udcp/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/udcp/replay.py": "ddd362ce0777ab049f07548a07d9092191ec3929429f93894757d298deac2f54",
+  "src/udcp/spread.py": "3c677f34d6e7c199388061c6bad32770878c6f6b234d9ea437b97de9abbbcda5",
+  "src/udcp/stress.py": "10a484c516a8b1320095d7dd7a3bb3b4331209dbba554e6ccec79e1babf3caae",
+  "tests/test_spread.py": "0589e325b46e23a450b634874d1298b0ec1a8e97827e6a9ff398d03f647fb80f"
+ }
+}

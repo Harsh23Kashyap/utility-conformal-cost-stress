@@ -1,0 +1,105 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv environment/.venv-rerun built from environment/uv.lock with uv sync --frozen --no-cache (UV_NO_CACHE=1, every wheel downloaded again from PyPI), Python 3.12.13, numpy 1.26.4; package __pycache__ folders deleted before launch and the parent run with -B; the runner gives the child only PATH, HOME (the new run folder) and PYTHONHASHSEED=0; no result file of the first runs is read by the producer",
+ "commands": [
+  "cd <package>/environment && UV_NO_CACHE=1 UV_PROJECT_ENVIRONMENT=<package>/environment/.venv-rerun uv sync --python 3.12 --frozen --no-cache",
+  "find <package>/src <package>/scripts <package>/tests <package>/validate -name __pycache__ -prune -exec rm -rf {} +",
+  "cd <toolkit> && python3 -m prt heavy -- <package>/environment/.venv-rerun/bin/python -B <package>/scripts/run_sealed.py launch extension extension-rerun-1",
+  "cd <toolkit> && python3 -m prt heavy -- <package>/environment/.venv-rerun/bin/python -B <package>/scripts/run_sealed.py launch replay-cifar replay-cifar-rerun-1",
+  "<package>/environment/.venv/bin/python validate/compare_rerun.py results/rerun.json results/runs/extension-1:results/runs/extension-rerun-1 results/runs/replay-cifar-1:results/runs/replay-cifar-rerun-1"
+ ],
+ "pairs": [
+  {
+   "first_run": "results/runs/extension-1",
+   "rerun": "results/runs/extension-rerun-1",
+   "step": "extension",
+   "files_compared": [
+    "CIFAR100-units.jsonl",
+    "Fitzpatrick-units.jsonl",
+    "FitzpatrickClean-units.jsonl",
+    "summary.json"
+   ],
+   "n_leaves_compared": 34107,
+   "byte_identical": {
+    "CIFAR100-units.jsonl": true,
+    "Fitzpatrick-units.jsonl": true,
+    "FitzpatrickClean-units.jsonl": true,
+    "summary.json": true
+   },
+   "returncodes": {
+    "first": 0,
+    "rerun": 0
+   },
+   "seconds": {
+    "first": 419.882,
+    "rerun": 448.086
+   },
+   "matched": true,
+   "n_differences": 0
+  },
+  {
+   "first_run": "results/runs/replay-cifar-1",
+   "rerun": "results/runs/replay-cifar-rerun-1",
+   "step": "replay-cifar",
+   "files_compared": [
+    "C2-fresh-iterations.jsonl",
+    "C2-fresh-summary.json",
+    "C5-iterations.jsonl",
+    "C5-summary.json",
+    "C6-fresh-iterations.jsonl",
+    "C6-fresh-summary.json",
+    "C6-iterations.jsonl",
+    "C6-summary.json"
+   ],
+   "n_leaves_compared": 17013,
+   "byte_identical": {
+    "C2-fresh-iterations.jsonl": true,
+    "C2-fresh-summary.json": false,
+    "C5-iterations.jsonl": true,
+    "C5-summary.json": false,
+    "C6-fresh-iterations.jsonl": true,
+    "C6-fresh-summary.json": false,
+    "C6-iterations.jsonl": true,
+    "C6-summary.json": false
+   },
+   "returncodes": {
+    "first": 0,
+    "rerun": 0
+   },
+   "seconds": {
+    "first": 56.37,
+    "rerun": 107.059
+   },
+   "matched": true,
+   "n_differences": 0
+  }
+ ],
+ "compared": [
+  "results/runs/extension-rerun-1/CIFAR100-units.jsonl (every leaf)",
+  "results/runs/extension-rerun-1/Fitzpatrick-units.jsonl (every leaf)",
+  "results/runs/extension-rerun-1/FitzpatrickClean-units.jsonl (every leaf)",
+  "results/runs/extension-rerun-1/summary.json (every leaf)",
+  "results/runs/replay-cifar-rerun-1/C2-fresh-iterations.jsonl (every leaf)",
+  "results/runs/replay-cifar-rerun-1/C2-fresh-summary.json (every leaf)",
+  "results/runs/replay-cifar-rerun-1/C5-iterations.jsonl (every leaf)",
+  "results/runs/replay-cifar-rerun-1/C5-summary.json (every leaf)",
+  "results/runs/replay-cifar-rerun-1/C6-fresh-iterations.jsonl (every leaf)",
+  "results/runs/replay-cifar-rerun-1/C6-fresh-summary.json (every leaf)",
+  "results/runs/replay-cifar-rerun-1/C6-iterations.jsonl (every leaf)",
+  "results/runs/replay-cifar-rerun-1/C6-summary.json (every leaf)"
+ ],
+ "n_leaves_compared": 51120,
+ "excluded_fields": [
+  "progress.jsonl",
+  "receipt.json.gz",
+  "run.json",
+  "every leaf with key 'seconds' (wall clock)"
+ ],
+ "tolerances": {
+  "numeric": "absolute difference below 1e-12",
+  "other": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0
+}

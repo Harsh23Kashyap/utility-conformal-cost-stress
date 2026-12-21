@@ -1,0 +1,174 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": [
+    "udcp-inspector"
+  ],
+  "steps": [
+    {
+      "name": "cost-spread sweep: choose CIFAR-100",
+      "actions": [
+        {
+          "click": "[data-sweep-ds=CIFAR100]"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#sweep-title",
+            "CIFAR-100"
+          ]
+        },
+        {
+          "count": [
+            "[data-sweep-ds=CIFAR100][aria-pressed=true]",
+            1
+          ]
+        },
+        {
+          "count": [
+            "#sweep-panels .sweep__panel",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "choose CIFAR-100",
+      "actions": [
+        {
+          "click": "[data-ds=CIFAR100]"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#verdict",
+            "CIFAR-100"
+          ]
+        },
+        {
+          "text": [
+            "#unit-label",
+            "CIFAR-100"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "choose every block re-drawn",
+      "actions": [
+        {
+          "click": "[data-rho='3']"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#verdict",
+            "every block re-drawn"
+          ]
+        },
+        {
+          "count": [
+            "[data-rho='3'][aria-pressed=true]",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pick unit 7 from the list",
+      "actions": [
+        {
+          "select": [
+            "#unit-select",
+            "7"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#unit-label",
+            "Unit 7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "next unit button",
+      "actions": [
+        {
+          "click": "#next"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#unit-label",
+            "Unit 8"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "previous unit button",
+      "actions": [
+        {
+          "click": "#prev"
+        },
+        {
+          "click": "#prev"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#unit-label",
+            "Unit 6"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open the evidence tab",
+      "actions": [
+        {
+          "click": "#tab-evidence"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#claim-list li"
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "hidden": "#play"
+      }
+    ],
+    "play": "#play",
+    "pausedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "paused"
+        ]
+      }
+    ]
+  },
+  "export": {
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file}"
+  },
+  "colorSchemes": [
+    "dark"
+  ],
+  "minTabStops": 12
+}

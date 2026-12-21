@@ -1,0 +1,187 @@
+{
+ "candidate": "C3",
+ "probabilities_ids": [
+  "init_scores_fitzpatrick_clean"
+ ],
+ "lambdas": [
+  0,
+  0.001,
+  0.01,
+  0.1,
+  1,
+  10
+ ],
+ "seed": 42,
+ "n_trials": 10,
+ "seconds": 0.47,
+ "cells": [
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 35.7906432748538,
+   "sd_of_means": 4.121772254349455,
+   "mean_coverage": 0.900701754385965,
+   "median_size": 17.535672514619883,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.001,
+   "n_trials": 10,
+   "median_of_means": 22.730994152046783,
+   "sd_of_means": 0.7921549635643761,
+   "mean_coverage": 0.9166081871345029,
+   "median_size": 11.430409356725146,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.01,
+   "n_trials": 10,
+   "median_of_means": 20.346198830409357,
+   "sd_of_means": 0.744239975350326,
+   "mean_coverage": 0.8950877192982455,
+   "median_size": 10.795906432748538,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.1,
+   "n_trials": 10,
+   "median_of_means": 18.38888888888889,
+   "sd_of_means": 0.597827956015121,
+   "mean_coverage": 0.8788304093567252,
+   "median_size": 9.623391812865497,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 1.0,
+   "n_trials": 10,
+   "median_of_means": 23.604678362573097,
+   "sd_of_means": 0.4627561906156193,
+   "mean_coverage": 0.8998830409356724,
+   "median_size": 11.56140350877193,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 10.0,
+   "n_trials": 10,
+   "median_of_means": 25.0140350877193,
+   "sd_of_means": 0.6722931635263559,
+   "mean_coverage": 0.9044444444444444,
+   "median_size": 12.341520467836258,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "test",
+   "method": "NeymanPearson",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 20.288888888888888,
+   "sd_of_means": 2.269868237070924,
+   "mean_coverage": 0.9127485380116959,
+   "median_size": 11.308771929824562,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 34.91100702576112,
+   "sd_of_means": 3.5858825350112378,
+   "mean_coverage": 0.9045667447306792,
+   "median_size": 17.542740046838407,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.001,
+   "n_trials": 10,
+   "median_of_means": 22.68384074941452,
+   "sd_of_means": 0.784007724554488,
+   "mean_coverage": 0.9046838407494144,
+   "median_size": 11.367096018735364,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.01,
+   "n_trials": 10,
+   "median_of_means": 20.179156908665107,
+   "sd_of_means": 0.6922172411695362,
+   "mean_coverage": 0.8903981264637002,
+   "median_size": 10.752927400468383,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.1,
+   "n_trials": 10,
+   "median_of_means": 18.403981264637004,
+   "sd_of_means": 0.5840545877997896,
+   "mean_coverage": 0.8877049180327867,
+   "median_size": 9.637002341920375,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 1.0,
+   "n_trials": 10,
+   "median_of_means": 23.62236533957845,
+   "sd_of_means": 0.4411532653782506,
+   "mean_coverage": 0.8926229508196721,
+   "median_size": 11.598360655737705,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 10.0,
+   "n_trials": 10,
+   "median_of_means": 24.93559718969555,
+   "sd_of_means": 0.693844837397019,
+   "mean_coverage": 0.906088992974239,
+   "median_size": 12.319672131147541,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "fold": "validation",
+   "method": "NeymanPearson",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 19.925058548009368,
+   "sd_of_means": 2.4552630612192057,
+   "mean_coverage": 0.9145199063231851,
+   "median_size": 11.161592505854802,
+   "trials_with_stale_calibration_costs": 9
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "candidate": "C5",
+ "probabilities_ids": [
+  "init_scores_cifar"
+ ],
+ "lambdas": [
+  0,
+  0.001,
+  0.01,
+  0.1,
+  1,
+  10
+ ],
+ "fresh_scores": false,
+ "seed": 42,
+ "n_trials": 10,
+ "seconds": 18.92,
+ "cells": [
+  {
+   "dataset": "CIFAR100",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 29.7182,
+   "sd_of_means": 1.884162033683232,
+   "mean_coverage": 0.899072,
+   "median_size": 14.578240000000001,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.001,
+   "n_trials": 10,
+   "median_of_means": 15.291599999999999,
+   "sd_of_means": 1.0853603888519647,
+   "mean_coverage": 0.9046639999999998,
+   "median_size": 8.00036,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.01,
+   "n_trials": 10,
+   "median_of_means": 6.85292,
+   "sd_of_means": 0.29187254009622443,
+   "mean_coverage": 0.8928239999999998,
+   "median_size": 3.5112,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.1,
+   "n_trials": 10,
+   "median_of_means": 6.27704,
+   "sd_of_means": 0.08331109847366606,
+   "mean_coverage": 0.9080239999999999,
+   "median_size": 3.28796,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 1.0,
+   "n_trials": 10,
+   "median_of_means": 6.5426400000000005,
+   "sd_of_means": 0.08791689853997843,
+   "mean_coverage": 0.9059520000000001,
+   "median_size": 3.42888,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 10.0,
+   "n_trials": 10,
+   "median_of_means": 6.565239999999999,
+   "sd_of_means": 0.06485122803600397,
+   "mean_coverage": 0.903472,
+   "median_size": 3.343,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "test",
+   "method": "NeymanPearson",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 4.531359999999999,
+   "sd_of_means": 0.19036778980582694,
+   "mean_coverage": 0.90564,
+   "median_size": 2.55016,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 30.110599999999998,
+   "sd_of_means": 2.01537591541297,
+   "mean_coverage": 0.9006719999999999,
+   "median_size": 14.44004,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.001,
+   "n_trials": 10,
+   "median_of_means": 15.24624,
+   "sd_of_means": 1.0526204713190792,
+   "mean_coverage": 0.9039759999999999,
+   "median_size": 7.9474800000000005,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.01,
+   "n_trials": 10,
+   "median_of_means": 6.85452,
+   "sd_of_means": 0.30759964097652776,
+   "mean_coverage": 0.8891200000000001,
+   "median_size": 3.54068,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.1,
+   "n_trials": 10,
+   "median_of_means": 6.28388,
+   "sd_of_means": 0.08186345965488309,
+   "mean_coverage": 0.908296,
+   "median_size": 3.2986,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 1.0,
+   "n_trials": 10,
+   "median_of_means": 6.53772,
+   "sd_of_means": 0.09153606696573516,
+   "mean_coverage": 0.9063359999999999,
+   "median_size": 3.4254,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 10.0,
+   "n_trials": 10,
+   "median_of_means": 6.5568,
+   "sd_of_means": 0.05754986027591875,
+   "mean_coverage": 0.9027999999999998,
+   "median_size": 3.34132,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "validation",
+   "method": "NeymanPearson",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 4.53856,
+   "sd_of_means": 0.1783775770661773,
+   "mean_coverage": 0.9061599999999999,
+   "median_size": 2.5552799999999998,
+   "trials_with_stale_calibration_costs": 9
+  }
+ ]
+}

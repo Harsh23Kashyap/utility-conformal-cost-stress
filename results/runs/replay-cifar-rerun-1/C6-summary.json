@@ -1,0 +1,88 @@
+{
+ "candidate": "C6",
+ "probabilities_ids": [
+  "init_scores_cifar"
+ ],
+ "lambdas": [
+  0,
+  0.01
+ ],
+ "fresh_scores": false,
+ "seed": 42,
+ "n_trials": 10,
+ "seconds": 6.06,
+ "cells": [
+  {
+   "dataset": "CIFAR100",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 27.42708,
+   "sd_of_means": 3.426483272124805,
+   "mean_coverage": 0.901544,
+   "median_size": 14.652840000000001,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "test",
+   "method": "Cumulative",
+   "lambda": 0.01,
+   "n_trials": 10,
+   "median_of_means": 7.13248,
+   "sd_of_means": 0.27280088367403305,
+   "mean_coverage": 0.91028,
+   "median_size": 3.6810799999999997,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "test",
+   "method": "NeymanPearson",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 4.2706800000000005,
+   "sd_of_means": 0.23797968630396435,
+   "mean_coverage": 0.8956560000000001,
+   "median_size": 2.32688,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 27.467599999999997,
+   "sd_of_means": 3.4127943660004543,
+   "mean_coverage": 0.8997360000000001,
+   "median_size": 14.499279999999999,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "validation",
+   "method": "Cumulative",
+   "lambda": 0.01,
+   "n_trials": 10,
+   "median_of_means": 7.10724,
+   "sd_of_means": 0.2724794583409505,
+   "mean_coverage": 0.910576,
+   "median_size": 3.6601600000000003,
+   "trials_with_stale_calibration_costs": 9
+  },
+  {
+   "dataset": "CIFAR100",
+   "fold": "validation",
+   "method": "NeymanPearson",
+   "lambda": 0.0,
+   "n_trials": 10,
+   "median_of_means": 4.2456,
+   "sd_of_means": 0.2375040889846835,
+   "mean_coverage": 0.895776,
+   "median_size": 2.3220799999999997,
+   "trials_with_stale_calibration_costs": 9
+  }
+ ]
+}

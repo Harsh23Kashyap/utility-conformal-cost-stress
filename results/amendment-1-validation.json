@@ -1,0 +1,1074 @@
+{
+ "validator": "validate/validate_amendment.py",
+ "run": "results/runs/amendment-1",
+ "protocol": "AMENDMENT-1.md (with PROTOCOL.md Methods)",
+ "inputs": {
+  "results/runs/amendment-1/FitzpatrickClean-units.jsonl": "ad4ca35cb9f35b53f736fc99324e91b20fd221f04bca021a6d2ef9a9fe601e13",
+  "results/runs/amendment-1/Fitzpatrick-units.jsonl": "78bed186ee84174c06c755a78e5a66e919b2f5f9f54d6ffdb467242bd863ebcc",
+  "results/runs/amendment-1/CIFAR100-units.jsonl": "5a16bb23159b598f51fe59987514350cfd0bbd3ee501cb3aa3d07212ddbb35fd",
+  "results/runs/amendment-1/summary.json": "c1dc1f2fe430445394fa158ca6d5399ba23f57a8d530a58ea06d7526e9d2a295",
+  "results/runs/extension-1/FitzpatrickClean-units.jsonl": "f581fa1a8aeb082671ac4e51cfe15ce8309ea18c52ea0ebeb73ff08b3d980d6b",
+  "results/runs/extension-1/Fitzpatrick-units.jsonl": "fd0cba14bf34213ffd06bdd9513e1abcdb3c435aa5190013853163deb1089d59",
+  "results/runs/extension-1/CIFAR100-units.jsonl": "fedde7f48877b68241a7f34ecbfde63e19ee5a093d1e17c93e60f2d52f2b0a90",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_fitzpatrick_clean/model_predictions.npy": "76afbe76d8b8fa093ce48a4814645865e5ea4f81d4a4a6ebd6506179579091b4",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_fitzpatrick_clean/labels.npy": "70b7ca0b65d38250180f0ce8a71315ceaf84bc367a45ebca25c76ce5bce88763",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_fitzpatrick/model_predictions.npy": "e89620feee7e1d4c08a5b3dcae869bc62e2ee657cdb0eb5ba95b3e5f870282d4",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_fitzpatrick/labels.npy": "89baefb5bdb76f06e97af74564d29d5711d19ebc2eaf8b54d91891a30f2c0789",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_cifar/model_predictions.npy": "ce6ef9d8f890552b9e5b4604bd34af51abb61238d7c8e23af26e727dd88ec443",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_cifar/labels.npy": "233cdd4afc94cd00f3ddec6f8640168bf76a6872168cf6c5a9990ac9f144be3b",
+  "results/freeze.json": "ace4e4a05f5eb044c9400242b8c801670b5ce35834c9b1068f009335b396559c",
+  "results/freeze-amendment-1.json": "3b3b5774e89a95aed7b2fe704b71844ff36e7791d4c16ce61fe1eefca2984903"
+ },
+ "passed": true,
+ "n_checks": 77,
+ "n_checks_ok": 77,
+ "n_unit_leaves_rebuilt": 351200,
+ "checks": [
+  {
+   "name": "released softmax and label arrays match the sha256 table in FEASIBILITY.md",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "results/freeze.json: every sealed file's sha256 recomputed here matches the seal",
+   "ok": true,
+   "detail": "12 files; changed: []"
+  },
+  {
+   "name": "results/freeze-amendment-1.json: every sealed file's sha256 recomputed here matches the seal",
+   "ok": true,
+   "detail": "9 files; changed: []"
+  },
+  {
+   "name": "summary: registered constants (200 units, tenths 0..10, four spreads, sigma 1, scales, lambda grid, alpha 0.1, entropy, 2,000 resamples, band level 1 - 0.05/12)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary: exactly the three registered datasets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: unit ids are 0..199 in order, no gaps or repeats",
+   "ok": true,
+   "detail": "200 units"
+  },
+  {
+   "name": "FitzpatrickClean: every unit has the four spread arms with exactly the 33 registered entries",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: structure and identities (block counts, discrete costs from one shared index per block, Base and THR size and coverage equal across spreads, blocks_changed 0 at t 0, at most (t x B) // 10, equal for Ratio and Penalized, all re-drawn blocks changed under lognormal, cost bounds, size and coverage x n_test = 855 integers, lambda in grid, Ratio unchanged under uniform scaling)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: rebuilt splits are disjoint, cover all rows and have the protocol's sizes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+   "ok": true,
+   "detail": "114400 leaves compared, 0 mismatched; "
+  },
+  {
+   "name": "FitzpatrickClean: s123 arm equals the sealed extension-1 run (Base, THR, Ratio at rho 0, 0.5, 1; 200 units)",
+   "ok": true,
+   "detail": "max abs diff 0.0; []"
+  },
+  {
+   "name": "FitzpatrickClean s123: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean s123: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean s123: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean s123: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "resampling-sensitive: crossover_pointwise: reported 1.0, own stream 0.9; lower bound at t 9: -0.0021"
+  },
+  {
+   "name": "FitzpatrickClean s139: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean s139: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean s139: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean s139: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "resampling-sensitive: crossover_pointwise: reported 0.9, own stream 0.8; lower bound at t 8: -0.0166"
+  },
+  {
+   "name": "FitzpatrickClean s1_10_100: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean s1_10_100: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean s1_10_100: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean s1_10_100: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "FitzpatrickClean lognormal: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean lognormal: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean lognormal: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean lognormal: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "FitzpatrickClean: spread minus s123 contrasts (S_THR and rho 1 Delta percent of THR), point values exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: spread minus s123 contrast intervals within 20% of half-width",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: unit ids are 0..199 in order, no gaps or repeats",
+   "ok": true,
+   "detail": "200 units"
+  },
+  {
+   "name": "Fitzpatrick: every unit has the four spread arms with exactly the 33 registered entries",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: structure and identities (block counts, discrete costs from one shared index per block, Base and THR size and coverage equal across spreads, blocks_changed 0 at t 0, at most (t x B) // 10, equal for Ratio and Penalized, all re-drawn blocks changed under lognormal, cost bounds, size and coverage x n_test = 1145 integers, lambda in grid, Ratio unchanged under uniform scaling)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: rebuilt splits are disjoint, cover all rows and have the protocol's sizes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+   "ok": true,
+   "detail": "114400 leaves compared, 0 mismatched; "
+  },
+  {
+   "name": "Fitzpatrick: s123 arm equals the sealed extension-1 run (Base, THR, Ratio at rho 0, 0.5, 1; 200 units)",
+   "ok": true,
+   "detail": "max abs diff 0.0; []"
+  },
+  {
+   "name": "Fitzpatrick s123: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick s123: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick s123: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick s123: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "Fitzpatrick s139: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick s139: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick s139: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick s139: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "Fitzpatrick s1_10_100: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick s1_10_100: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick s1_10_100: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick s1_10_100: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "Fitzpatrick lognormal: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick lognormal: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick lognormal: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick lognormal: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "resampling-sensitive: crossover_pointwise: reported 0.9, own stream 0.8; lower bound at t 8: -0.0017"
+  },
+  {
+   "name": "Fitzpatrick: spread minus s123 contrasts (S_THR and rho 1 Delta percent of THR), point values exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: spread minus s123 contrast intervals within 20% of half-width",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: unit ids are 0..199 in order, no gaps or repeats",
+   "ok": true,
+   "detail": "200 units"
+  },
+  {
+   "name": "CIFAR100: every unit has the four spread arms with exactly the 33 registered entries",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: structure and identities (block counts, discrete costs from one shared index per block, Base and THR size and coverage equal across spreads, blocks_changed 0 at t 0, at most (t x B) // 10, equal for Ratio and Penalized, all re-drawn blocks changed under lognormal, cost bounds, size and coverage x n_test = 12500 integers, lambda in grid, Ratio unchanged under uniform scaling)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: rebuilt splits are disjoint, cover all rows and have the protocol's sizes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+   "ok": true,
+   "detail": "122400 leaves compared, 0 mismatched; "
+  },
+  {
+   "name": "CIFAR100: s123 arm equals the sealed extension-1 run (Base, THR, Ratio at rho 0, 0.5, 1; 200 units)",
+   "ok": true,
+   "detail": "max abs diff 0.0; []"
+  },
+  {
+   "name": "CIFAR100 s123: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 s123: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 s123: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 s123: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "CIFAR100 s139: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 s139: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 s139: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 s139: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "CIFAR100 s1_10_100: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 s1_10_100: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 s1_10_100: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 s1_10_100: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "CIFAR100 lognormal: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 lognormal: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 lognormal: tie verdicts and crossovers follow from the reported bounds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100 lognormal: tie verdicts and crossovers under this validator's own resampling agree, except where the deciding bound is within resampling error of zero or of the margin",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "CIFAR100: spread minus s123 contrasts (S_THR and rho 1 Delta percent of THR), point values exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: spread minus s123 contrast intervals within 20% of half-width",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two unit lines in Fitzpatrick",
+   "rejected": true,
+   "n_checks_failed": 3,
+   "failed_checks": [
+    "Fitzpatrick: unit ids are 0..199 in order, no gaps or repeats",
+    "Fitzpatrick: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+    "Fitzpatrick: s123 arm equals the sealed extension-1 run (Base, THR, Ratio at rho 0, 0.5, 1; 200 units)"
+   ]
+  },
+  {
+   "name": "reorder: CIFAR-100 units 37 and 142 exchange their results, ids kept in place",
+   "rejected": true,
+   "n_checks_failed": 2,
+   "failed_checks": [
+    "CIFAR100: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+    "CIFAR100: s123 arm equals the sealed extension-1 run (Base, THR, Ratio at rho 0, 0.5, 1; 200 units)"
+   ]
+  },
+  {
+   "name": "score change: one Fitzpatrick Clean unit's s139 Ratio t5 cost raised by one unit on one test point",
+   "rejected": true,
+   "n_checks_failed": 2,
+   "failed_checks": [
+    "FitzpatrickClean: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+    "FitzpatrickClean s139: every point value, count and lambda tally in summary.json equals the recomputation from the unit files"
+   ]
+  },
+  {
+   "name": "score change (flipped sign): CIFAR-100 s1_10_100 Delta at t 10 negated in summary.json",
+   "rejected": true,
+   "n_checks_failed": 1,
+   "failed_checks": [
+    "CIFAR100 s1_10_100: every point value, count and lambda tally in summary.json equals the recomputation from the unit files"
+   ]
+  },
+  {
+   "name": "membership change (dropped unit): one Fitzpatrick unit removed",
+   "rejected": true,
+   "n_checks_failed": 8,
+   "failed_checks": [
+    "Fitzpatrick: unit ids are 0..199 in order, no gaps or repeats",
+    "Fitzpatrick: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+    "Fitzpatrick: s123 arm equals the sealed extension-1 run (Base, THR, Ratio at rho 0, 0.5, 1; 200 units)",
+    "Fitzpatrick s123: every point value, count and lambda tally in summary.json equals the recomputation from the unit files"
+   ]
+  },
+  {
+   "name": "membership change: Fitzpatrick Clean unit 6 replaced by a copy of unit 5",
+   "rejected": true,
+   "n_checks_failed": 7,
+   "failed_checks": [
+    "FitzpatrickClean: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+    "FitzpatrickClean: s123 arm equals the sealed extension-1 run (Base, THR, Ratio at rho 0, 0.5, 1; 200 units)",
+    "FitzpatrickClean s123: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+    "FitzpatrickClean s139: every point value, count and lambda tally in summary.json equals the recomputation from the unit files"
+   ]
+  },
+  {
+   "name": "membership change: one label (cost 10) added to one test point's Penalized set in a Fitzpatrick unit",
+   "rejected": true,
+   "n_checks_failed": 2,
+   "failed_checks": [
+    "Fitzpatrick: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+    "Fitzpatrick s1_10_100: every point value, count and lambda tally in summary.json equals the recomputation from the unit files"
+   ]
+  },
+  {
+   "name": "label flip: one test label of Fitzpatrick Clean flipped in the released labels before rebuilding unit 0",
+   "rejected": true,
+   "n_checks_failed": 2,
+   "failed_checks": [
+    "released softmax and label arrays match the sha256 table in FEASIBILITY.md",
+    "FitzpatrickClean: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file"
+   ]
+  },
+  {
+   "name": "swapped spreads: s139 and s1_10_100 exchanged in every CIFAR-100 unit",
+   "rejected": true,
+   "n_checks_failed": 10,
+   "failed_checks": [
+    "CIFAR100: structure and identities (block counts, discrete costs from one shared index per block, Base and THR size and coverage equal across spreads, blocks_changed 0 at t 0, at most (t x B) // 10, equal for Ratio and Penalized, all re-drawn blocks changed under lognormal, cost bounds, size and coverage x n_test = 12500 integers, lambda in grid, Ratio unchanged under uniform scaling)",
+    "CIFAR100: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+    "CIFAR100 s139: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+    "CIFAR100 s139: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream"
+   ]
+  },
+  {
+   "name": "swapped spreads: s139 and lognormal summaries exchanged for Fitzpatrick",
+   "rejected": true,
+   "n_checks_failed": 4,
+   "failed_checks": [
+    "Fitzpatrick s139: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+    "Fitzpatrick s139: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+    "Fitzpatrick lognormal: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+    "Fitzpatrick lognormal: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream"
+   ]
+  },
+  {
+   "name": "shifted level: Fitzpatrick Clean s1_10_100 levels moved up one tenth in summary.json",
+   "rejected": true,
+   "n_checks_failed": 3,
+   "failed_checks": [
+    "FitzpatrickClean s1_10_100: every point value, count and lambda tally in summary.json equals the recomputation from the unit files",
+    "FitzpatrickClean s1_10_100: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream",
+    "FitzpatrickClean s1_10_100: tie verdicts and crossovers follow from the reported bounds"
+   ]
+  },
+  {
+   "name": "score change: Fitzpatrick s123 break-even moved by 0.05 in summary.json",
+   "rejected": true,
+   "n_checks_failed": 1,
+   "failed_checks": [
+    "Fitzpatrick s123: every point value, count and lambda tally in summary.json equals the recomputation from the unit files"
+   ]
+  },
+  {
+   "name": "count change: one Fitzpatrick lambda pick moved to 0.003 in summary.json",
+   "rejected": true,
+   "n_checks_failed": 1,
+   "failed_checks": [
+    "Fitzpatrick s123: every point value, count and lambda tally in summary.json equals the recomputation from the unit files"
+   ]
+  },
+  {
+   "name": "lambda change: one CIFAR-100 unit's recorded lambda pick replaced",
+   "rejected": true,
+   "n_checks_failed": 2,
+   "failed_checks": [
+    "CIFAR100: every unit rebuilt from the released softmax outputs (all spreads, levels, scales, methods, lambda picks, blocks_changed) matches the unit file",
+    "CIFAR100 lognormal: every point value, count and lambda tally in summary.json equals the recomputation from the unit files"
+   ]
+  },
+  {
+   "name": "interval change: CIFAR-100 s123 t 5 simultaneous band halved in summary.json",
+   "rejected": true,
+   "n_checks_failed": 1,
+   "failed_checks": [
+    "CIFAR100 s123: every interval and band agrees within 20% of its half-width (critical value within 10%) under an independent resampling stream"
+   ]
+  },
+  {
+   "name": "hash: one byte appended to the sealed AMENDMENT-1.md",
+   "rejected": true,
+   "n_checks_failed": 1,
+   "failed_checks": [
+    "results/freeze-amendment-1.json: every sealed file's sha256 recomputed here matches the seal"
+   ]
+  }
+ ],
+ "resampling_sensitive_verdicts": [
+  {
+   "dataset": "FitzpatrickClean",
+   "spread": "s123",
+   "cells": [
+    "crossover_pointwise: reported 1.0, own stream 0.9; lower bound at t 9: -0.0021"
+   ]
+  },
+  {
+   "dataset": "FitzpatrickClean",
+   "spread": "s139",
+   "cells": [
+    "crossover_pointwise: reported 0.9, own stream 0.8; lower bound at t 8: -0.0166"
+   ]
+  },
+  {
+   "dataset": "Fitzpatrick",
+   "spread": "lognormal",
+   "cells": [
+    "crossover_pointwise: reported 0.9, own stream 0.8; lower bound at t 8: -0.0017"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "definition": "A-H1: S_THR under {1,10,100} minus S_THR under {1,2,3}, per dataset, paired percentile interval over 200 units",
+   "FitzpatrickClean": {
+    "estimate": -0.2768112470783993,
+    "ci95": [
+     -0.28402026638678757,
+     -0.26915225613318294
+    ]
+   },
+   "Fitzpatrick": {
+    "estimate": -0.4363574774046338,
+    "ci95": [
+     -0.44385211645734196,
+     -0.42903896583183954
+    ]
+   },
+   "CIFAR100": {
+    "estimate": -0.05177637396242962,
+    "ci95": [
+     -0.053203354542285745,
+     -0.05042933364229541
+    ]
+   }
+  },
+  "hypotheses": {
+   "FitzpatrickClean": {
+    "A_H1_share_thr_s1_10_100_minus_s123": {
+     "estimate": -0.2768112470783993,
+     "ci95": [
+      -0.28402026638678757,
+      -0.26915225613318294
+     ]
+    },
+    "A_H1_met_reported_interval": true,
+    "A_H1_met_own_interval": true,
+    "A_H2_delta_pct_t10_s1_10_100_minus_s123": {
+     "estimate": 29.926908159798607,
+     "ci95": [
+      25.460309271493493,
+      34.140771570603874
+     ]
+    },
+    "A_H2_met": true
+   },
+   "Fitzpatrick": {
+    "A_H1_share_thr_s1_10_100_minus_s123": {
+     "estimate": -0.4363574774046338,
+     "ci95": [
+      -0.44385211645734196,
+      -0.42903896583183954
+     ]
+    },
+    "A_H1_met_reported_interval": true,
+    "A_H1_met_own_interval": true,
+    "A_H2_delta_pct_t10_s1_10_100_minus_s123": {
+     "estimate": 22.085265699428373,
+     "ci95": [
+      19.027238323806014,
+      25.36077587911465
+     ]
+    },
+    "A_H2_met": true
+   },
+   "CIFAR100": {
+    "A_H1_share_thr_s1_10_100_minus_s123": {
+     "estimate": -0.05177637396242962,
+     "ci95": [
+      -0.053203354542285745,
+      -0.05042933364229541
+     ]
+    },
+    "A_H1_met_reported_interval": true,
+    "A_H1_met_own_interval": true,
+    "A_H2_delta_pct_t10_s1_10_100_minus_s123": {
+     "estimate": 110.44068730400733,
+     "ci95": [
+      103.47018517089938,
+      117.49321762798944
+     ]
+    },
+    "A_H2_met": true
+   }
+  },
+  "per_dataset": {
+   "FitzpatrickClean": {
+    "s123": {
+     "share_thr": {
+      "estimate": 0.936528181841359,
+      "ci95": [
+       0.9321503438632761,
+       0.9408871133299295
+      ]
+     },
+     "mean_thr": 19.64659649122807,
+     "delta_t10": 0.2230292397660818,
+     "delta_pct_t10": 1.1352054787996548,
+     "break_even_rho": 0.8388439088683863,
+     "break_even_ci95": [
+      0.7794633526385709,
+      0.8941798020509909
+     ],
+     "crossover_band": 1.0,
+     "crossover_pointwise": 0.9,
+     "band_critical_value": 3.282179031728783
+    },
+    "s139": {
+     "share_thr": {
+      "estimate": 0.8224347077999614,
+      "ci95": [
+       0.8153367016022505,
+       0.8294952017319771
+      ]
+     },
+     "mean_thr": 42.44502923976608,
+     "delta_t10": 2.5612631578947367,
+     "delta_pct_t10": 6.034306498946005,
+     "break_even_rho": 0.7390695672286184,
+     "break_even_ci95": [
+      0.6814061017311527,
+      0.7967814240417485
+     ],
+     "crossover_band": 0.9,
+     "crossover_pointwise": 0.8,
+     "band_critical_value": 3.4599307994530255
+    },
+    "s1_10_100": {
+     "share_thr": {
+      "estimate": 0.6597169347629597,
+      "ci95": [
+       0.6503350888736871,
+       0.6691418209562421
+      ]
+     },
+     "mean_thr": 360.3097894736842,
+     "delta_t10": 111.91983625730994,
+     "delta_pct_t10": 31.062113638598262,
+     "break_even_rho": 0.5572573127475381,
+     "break_even_ci95": [
+      0.5115242902104485,
+      0.6019050679531397
+     ],
+     "crossover_band": 0.7,
+     "crossover_pointwise": 0.7,
+     "band_critical_value": 3.475416223055424
+    },
+    "lognormal": {
+     "share_thr": {
+      "estimate": 0.765774998302894,
+      "ci95": [
+       0.7521883614772247,
+       0.780834775413094
+      ]
+     },
+     "mean_thr": 15.620792105715157,
+     "delta_t10": 1.1548947641625118,
+     "delta_pct_t10": 7.393317549754548,
+     "break_even_rho": 0.8155924826717529,
+     "break_even_ci95": [
+      0.7539824301954037,
+      0.8675835964216856
+     ],
+     "crossover_band": 1.0,
+     "crossover_pointwise": 0.9,
+     "band_critical_value": 3.629968970683646
+    },
+    "minus_s123": {
+     "s139": {
+      "share_thr": {
+       "estimate": -0.11409347404139758,
+       "ci95": [
+        -0.11821617049456068,
+        -0.11016183555779815
+       ]
+      },
+      "delta_pct_t10": {
+       "estimate": 4.89910102014635,
+       "ci95": [
+        3.845137506039402,
+        5.885886020307139
+       ]
+      }
+     },
+     "s1_10_100": {
+      "share_thr": {
+       "estimate": -0.2768112470783993,
+       "ci95": [
+        -0.28402026638678757,
+        -0.26915225613318294
+       ]
+      },
+      "delta_pct_t10": {
+       "estimate": 29.926908159798607,
+       "ci95": [
+        25.460309271493493,
+        34.140771570603874
+       ]
+      }
+     },
+     "lognormal": {
+      "share_thr": {
+       "estimate": -0.17075318353846503,
+       "ci95": [
+        -0.18489062926737027,
+        -0.15681104428527032
+       ]
+      },
+      "delta_pct_t10": {
+       "estimate": 6.258112070954893,
+       "ci95": [
+        4.023884956222027,
+        8.457675565834798
+       ]
+      }
+     }
+    }
+   },
+   "Fitzpatrick": {
+    "s123": {
+     "share_thr": {
+      "estimate": 0.8743074290080622,
+      "ci95": [
+       0.8671498046405728,
+       0.881535076012805
+      ]
+     },
+     "mean_thr": 67.1625327510917,
+     "delta_t10": 0.9426812227074235,
+     "delta_pct_t10": 1.403582003378365,
+     "break_even_rho": 0.7754726668005982,
+     "break_even_ci95": [
+      0.7222473763732059,
+      0.8243476079962352
+     ],
+     "crossover_band": 0.9,
+     "crossover_pointwise": 0.9,
+     "band_critical_value": 3.48158994323201
+    },
+    "s139": {
+     "share_thr": {
+      "estimate": 0.667670178327406,
+      "ci95": [
+       0.6572249671691954,
+       0.678123411324634
+      ]
+     },
+     "mean_thr": 145.470192139738,
+     "delta_t10": 8.517131004366815,
+     "delta_pct_t10": 5.854897748526583,
+     "break_even_rho": 0.7371191502489973,
+     "break_even_ci95": [
+      0.6972910534436538,
+      0.7724782455905262
+     ],
+     "crossover_band": 0.9,
+     "crossover_pointwise": 0.8,
+     "band_critical_value": 3.661632078167473
+    },
+    "s1_10_100": {
+     "share_thr": {
+      "estimate": 0.4379499516034284,
+      "ci95": [
+       0.42724671347520027,
+       0.448545302391928
+      ]
+     },
+     "mean_thr": 1238.659366812227,
+     "delta_t10": 290.94681222707425,
+     "delta_pct_t10": 23.488847702806737,
+     "break_even_rho": 0.6298545569463931,
+     "break_even_ci95": [
+      0.5769891866024538,
+      0.6835889632255266
+     ],
+     "crossover_band": 0.8,
+     "crossover_pointwise": 0.7,
+     "band_critical_value": 3.4455066684436213
+    },
+    "lognormal": {
+     "share_thr": {
+      "estimate": 0.6229509996228284,
+      "ci95": [
+       0.6075951734442786,
+       0.6389535604682947
+      ]
+     },
+     "mean_thr": 52.003069387964025,
+     "delta_t10": 3.287142050455663,
+     "delta_pct_t10": 6.321053909207258,
+     "break_even_rho": 0.7357961015777732,
+     "break_even_ci95": [
+      0.6849605961139491,
+      0.7982141592507251
+     ],
+     "crossover_band": 0.9,
+     "crossover_pointwise": 0.8,
+     "band_critical_value": 3.2917352188804987
+    },
+    "minus_s123": {
+     "s139": {
+      "share_thr": {
+       "estimate": -0.2066372506806562,
+       "ci95": [
+        -0.21150300907221123,
+        -0.2010874945946927
+       ]
+      },
+      "delta_pct_t10": {
+       "estimate": 4.451315745148218,
+       "ci95": [
+        3.6902951725859405,
+        5.259760674811258
+       ]
+      }
+     },
+     "s1_10_100": {
+      "share_thr": {
+       "estimate": -0.4363574774046338,
+       "ci95": [
+        -0.44385211645734196,
+        -0.42903896583183954
+       ]
+      },
+      "delta_pct_t10": {
+       "estimate": 22.085265699428373,
+       "ci95": [
+        19.027238323806014,
+        25.36077587911465
+       ]
+      }
+     },
+     "lognormal": {
+      "share_thr": {
+       "estimate": -0.25135642938523384,
+       "ci95": [
+        -0.26784947083913446,
+        -0.23317095702982155
+       ]
+      },
+      "delta_pct_t10": {
+       "estimate": 4.917471905828893,
+       "ci95": [
+        3.546742898739674,
+        6.428036243382997
+       ]
+      }
+     }
+    }
+   },
+   "CIFAR100": {
+    "s123": {
+     "share_thr": {
+      "estimate": 0.9929407659832651,
+      "ci95": [
+       0.9926432518565751,
+       0.9932383146814538
+      ]
+     },
+     "mean_thr": 4.5966192,
+     "delta_t10": 0.21846999999999994,
+     "delta_pct_t10": 4.752840957545492,
+     "break_even_rho": 0.4389347025569214,
+     "break_even_ci95": [
+      0.41361366709497827,
+      0.4642168660386238
+     ],
+     "crossover_band": 0.5,
+     "crossover_pointwise": 0.5,
+     "band_critical_value": 3.4140092292498116
+    },
+    "s139": {
+     "share_thr": {
+      "estimate": 0.9758177224421508,
+      "ci95": [
+       0.9751905035409797,
+       0.9764343833613136
+      ]
+     },
+     "mean_thr": 10.0017444,
+     "delta_t10": 2.0228196,
+     "delta_pct_t10": 20.224668008912527,
+     "break_even_rho": 0.3947687974878614,
+     "break_even_ci95": [
+      0.36800046162125866,
+      0.41986275294898334
+     ],
+     "crossover_band": 0.5,
+     "crossover_pointwise": 0.5,
+     "band_critical_value": 3.4501223827617924
+    },
+    "s1_10_100": {
+     "share_thr": {
+      "estimate": 0.9411643920208355,
+      "ci95": [
+       0.9396484232332615,
+       0.942568499793464
+      ]
+     },
+     "mean_thr": 85.80781879999999,
+     "delta_t10": 98.84505400000002,
+     "delta_pct_t10": 115.19352826155281,
+     "break_even_rho": 0.2250825061476101,
+     "break_even_ci95": [
+      0.194717377750086,
+      0.25752598697132045
+     ],
+     "crossover_band": 0.3,
+     "crossover_pointwise": 0.3,
+     "band_critical_value": 3.525380005457304
+    },
+    "lognormal": {
+     "share_thr": {
+      "estimate": 0.9655142012472978,
+      "ci95": [
+       0.9634990090151225,
+       0.9672367629737647
+      ]
+     },
+     "mean_thr": 3.834433684141012,
+     "delta_t10": 1.0933294675254503,
+     "delta_pct_t10": 28.513453552408418,
+     "break_even_rho": 0.389547540672802,
+     "break_even_ci95": [
+      0.3448261959961847,
+      0.43718848603022087
+     ],
+     "crossover_band": 0.5,
+     "crossover_pointwise": 0.5,
+     "band_critical_value": 3.35252953139062
+    },
+    "minus_s123": {
+     "s139": {
+      "share_thr": {
+       "estimate": -0.01712304354111427,
+       "ci95": [
+        -0.017530678063568318,
+        -0.016729968286203926
+       ]
+      },
+      "delta_pct_t10": {
+       "estimate": 15.471827051367036,
+       "ci95": [
+        14.448251661448504,
+        16.505419273749435
+       ]
+      }
+     },
+     "s1_10_100": {
+      "share_thr": {
+       "estimate": -0.05177637396242962,
+       "ci95": [
+        -0.053203354542285745,
+        -0.05042933364229541
+       ]
+      },
+      "delta_pct_t10": {
+       "estimate": 110.44068730400733,
+       "ci95": [
+        103.47018517089938,
+        117.49321762798944
+       ]
+      }
+     },
+     "lognormal": {
+      "share_thr": {
+       "estimate": -0.027426564735967274,
+       "ci95": [
+        -0.02937528704970296,
+        -0.025671981283218164
+       ]
+      },
+      "delta_pct_t10": {
+       "estimate": 23.760612594862927,
+       "ci95": [
+        20.7809891897653,
+        26.980015278457895
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "resampling": "own stream: numpy default_rng(7 + dataset index), 2000 resamples of 200 units, one index matrix per dataset shared by every arm and level; point values and counts are compared to 1e-9 relative, intervals within 20% of their half-width",
+ "scope_note": "Every unit of every dataset is rebuilt from the released arrays; the validator reads AMENDMENT-1.md, PROTOCOL.md and the raw run files, and imports neither src/udcp nor scripts/.",
+ "development_note": "Before this record, two development passes of this script wrote to private/scratch. The first failed 3 of 77 checks only because it required this validator's own resampling stream to reproduce the pointwise crossover exactly; every point value, count and interval check passed. The rule was then changed to accept a difference only where the deciding bound lies within resampling error of zero, and those cells are listed in resampling_sensitive_verdicts.",
+ "seconds": 161.9
+}

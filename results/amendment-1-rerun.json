@@ -1,0 +1,61 @@
+{
+ "label": "clean rerun of AMENDMENT-1",
+ "environment": "fresh venv private/scratch/.venv-amend-rerun (outside environment/, deleted after this comparison) built from environment/uv.lock with uv sync --frozen --no-cache (UV_NO_CACHE=1, every wheel downloaded again from PyPI), Python 3.12.13, numpy 1.26.4; __pycache__ folders under src, scripts, tests and validate deleted before launch and the parent run with -B; the runner gives the child only PATH, HOME (the new run folder) and PYTHONHASHSEED=0; the runner reads results/runs/extension-1 only for its built-in s123 consistency check and reads no file of results/runs/amendment-1",
+ "commands": [
+  "cd <toolkit> && PRT_HEAVY_GB=2 UV_NO_CACHE=1 UV_PROJECT_ENVIRONMENT=<package>/private/scratch/.venv-amend-rerun python3 -m prt heavy -- uv sync --directory <package>/environment --python 3.12 --frozen --no-cache",
+  "find <package>/src <package>/scripts <package>/tests <package>/validate -name __pycache__ -prune -exec rm -rf {} +",
+  "cd <toolkit> && PRT_HEAVY_GB=2 python3 -m prt heavy -- <package>/private/scratch/.venv-amend-rerun/bin/python -B <package>/scripts/run_amendment.py launch amendment-1-rerun-1",
+  "python3 validate/compare_rerun.py results/amendment-1-rerun.json results/runs/amendment-1:results/runs/amendment-1-rerun-1 --meta private/scratch/amend-rerun/meta.json"
+ ],
+ "pairs": [
+  {
+   "first_run": "results/runs/amendment-1",
+   "rerun": "results/runs/amendment-1-rerun-1",
+   "step": "amendment-1",
+   "files_compared": [
+    "CIFAR100-units.jsonl",
+    "Fitzpatrick-units.jsonl",
+    "FitzpatrickClean-units.jsonl",
+    "summary.json"
+   ],
+   "n_leaves_compared": 357556,
+   "byte_identical": {
+    "CIFAR100-units.jsonl": true,
+    "Fitzpatrick-units.jsonl": true,
+    "FitzpatrickClean-units.jsonl": true,
+    "summary.json": true
+   },
+   "returncodes": {
+    "first": 0,
+    "rerun": 0
+   },
+   "seconds": {
+    "first": 637.921,
+    "rerun": 766.276
+   },
+   "matched": true,
+   "n_differences": 0
+  }
+ ],
+ "compared": [
+  "results/runs/amendment-1-rerun-1/CIFAR100-units.jsonl (every leaf)",
+  "results/runs/amendment-1-rerun-1/Fitzpatrick-units.jsonl (every leaf)",
+  "results/runs/amendment-1-rerun-1/FitzpatrickClean-units.jsonl (every leaf)",
+  "results/runs/amendment-1-rerun-1/summary.json (every leaf)"
+ ],
+ "n_leaves_compared": 357556,
+ "excluded_fields": [
+  "progress.jsonl",
+  "receipt.json.gz",
+  "run.json",
+  "every leaf with key 'seconds' (wall clock)"
+ ],
+ "tolerances": {
+  "numeric": "absolute difference below 1e-12",
+  "other": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0,
+ "note": "AMENDMENT-1 Rerun tolerance: every number in summary.json and every unit file leaf to an absolute difference below 1e-12. results/rerun.json is the first rerun record (extension-1 and replay-cifar-1) and is left unchanged. The heavy wrapper queued the run at 2026-12-14T04:21:33Z and it finished at 04:34:19Z; the child took 766.3 s against 637.9 s for the first run, with the validator's 8 worker processes running beside it for part of that time."
+}

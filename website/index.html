@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Utility-directed CP: a Table 4 replay and a cost-spread test</title>
+  <meta name="description" content="A replay of the paper's Table 4 from released outputs, and a paired test of how much of the Ratio set's saving needs its cost table as costs spread wider.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="tech">
+  <meta name="theme-color" content="#f8fbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101512" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Utility-directed CP: a Table 4 replay and a cost-spread test">
+  <meta property="og:description" content="A replay of the paper's Table 4 from released outputs, and a paired test of how much of the Ratio set's saving needs its cost table as costs spread wider.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="%SITE_URL%share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="%SITE_URL%">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+  <!-- deal: kind tech; hero collage (deal.mjs, software with UI); moment line-carries-colour (moments.mjs); nav plain bar; footer columns; close type; rhythm dark-band; buttons solid; mark wordmark. Palette and type from the /ui brand system (palette.py on #98b3a0, Epilogue and Spectral), see TASTE_REVIEW.md. -->
+  <header class="nav">
+    <div class="wrap nav__row">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <a class="nav__name" href="#top" aria-label="Utility-directed CP, rechecked"><span class="nav__full" aria-hidden="true">Utility-directed CP, rechecked</span><span class="nav__short" aria-hidden="true">CP, rechecked</span></a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#paper">Paper</a>
+        <a href="#replay">Replay</a>
+        <a href="#sweep">Cost spread</a>
+        <a href="#extension">Error levels</a>
+        <a href="#control">Control</a>
+        <a href="#limits">Limits</a>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="#inspect">Compare prediction sets</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section hero" id="top" data-enter>
+      <div class="wrap">
+        <div class="hero-text hero__grid">
+          <div class="hero__copy">
+            <h1>Utility-directed conformal sets, rechecked</h1>
+            <p class="hero__lead">The question: how much of the Ratio set's saving needs its cost table, and how much is left when the table is wrong?</p>
+            <p class="hero__finding">With costs from {1, 2, 3}, a threshold set that uses no costs keeps 0.874 to 0.993 of the Ratio set's gain over APS. With costs from {1, 10, 100}, it keeps 0.438 to 0.941.</p>
+            <p class="hero__control">Under {1, 10, 100}, an exact table saves 33.5% to 40.6% of the threshold set's cost per set; with every block re-drawn, the threshold set is cheaper in 162 to 199 of 200 units.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#inspect">Compare prediction sets <svg class="m-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a class="btn btn--secondary hero__second" href="#sweep">See the cost-spread sweep</a>
+            </div>
+          </div>
+          <div class="hero-art" role="img" aria-label="Fitzpatrick, 4 cost spreads: the Ratio set's cost minus the threshold set's, as a percent of the threshold set's cost, across 11 levels of table error. Every line starts below zero and crosses it; the {1, 10, 100} line crosses first.">
+            <div class="window" aria-hidden="true">
+              <div class="window__bar"><span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span><span class="window__title">Cost spread, Fitzpatrick</span></div>
+              <div class="window__body">
+                <div class="chips"><span class="chip">Fitzpatrick</span><span class="chip chip--on">4 cost spreads</span><span class="chip">11 error levels</span></div>
+                <div class="hero-strip" id="hero-strip"></div>
+                <div class="hero-mini" id="hero-mini"></div>
+                <div class="hero-rows" id="hero-rows"></div>
+              </div>
+            </div>
+            <div class="float-card" id="hero-card" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paper">
+      <div class="wrap">
+        <h2>The paper's method in plain terms</h2>
+        <div class="split">
+          <div class="split__text">
+            <p>The paper builds conformal prediction sets that keep their coverage guarantee and also cost less for the decision they feed. Each label carries a cost, and a set costs the sum over its labels.</p>
+            <dl class="method-list">
+              <div><dt>APS, the base</dt><dd>Adaptive prediction sets. Uses no costs.</dd></div>
+              <div><dt>Penalized Conformal</dt><dd>Adds lambda times the set's cost to the score; lambda is picked on a validation fold.</dd></div>
+              <div><dt>Separable Penalized Ratio</dt><dd>Ranks labels by predicted probability over cost, then calibrates one threshold.</dd></div>
+              <div><dt>Threshold set, our control</dt><dd>The equal-cost set of Sadinle, Lei and Wasserman: a threshold on predicted probability. The paper cites it but does not run it.</dd></div>
+            </dl>
+            <p class="muted-note">Costs are synthetic, as in the paper: one cost per label block, drawn from {1, 2, 3} in the paper and in our sealed study. The labels fall into 10, 10 and 20 cost blocks on Fitzpatrick Clean, Fitzpatrick and CIFAR-100.</p>
+          </div>
+          <figure class="panel cost-figure" id="cost-figure" role="img" aria-label="Costs {1, 2, 3}: the true block costs of one saved unit for each dataset, darker for a higher cost.">
+            <div class="cost-figure__body" id="cost-strips"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ground-surface" id="replay">
+      <div class="wrap">
+        <h2>Table 4 as a code-equivalent replay</h2>
+        <div class="split">
+          <div class="split__text">
+            <p>We replayed the separable branch of the authors' loop on their released EfficientNet-B0 softmax outputs: the authors' seed, 10 trials, the median of trial means. The replay is consistent with Table 4 but does not reproduce it. With the closest candidate configuration chosen per dataset, all nine numbers fall inside the paper's printed spread, and none matches to 3 decimals.</p>
+            <ul class="facts">
+              <li>Before any comparison with the paper, the replay matched the authors' unmodified main.py in 12 of 12 cells, maximum difference 0.0.</li>
+              <li>One configuration for all nine cells, the shipped lambda grid, also keeps every number inside the spread; on CIFAR-100 it gives 27.427, 7.132 and 4.271.</li>
+              <li>If the tables were made with n_trials above 1 in one invocation, the released loop's score cache calibrates 9 of 10 trials of every Penalized and Ratio cell on trial 0's costs. The shipped config has n_trials 1, where this does not arise.</li>
+              <li>The authors' Ratio quantile rule puts the threshold at rank 302 of 3,000 calibration scores on Fitzpatrick Clean, which gives marginal coverage of 0.89937 rather than 0.9.</li>
+              <li>In a 10-trial replay under that cache, per-trial coverage of Penalized at lambda 0.01 on Fitzpatrick Clean ranges from 0.858 to 0.952 (APS 0.885 to 0.909); recomputing scores every trial narrows it to 0.888 to 0.920.</li>
+              <li>The text gives costs as {i/4}; the code draws {1, 2, 3} per block, and the code matches the tables.</li>
+            </ul>
+          </div>
+          <div class="table-wrap scroll-region" role="region" aria-label="Table 4 replay, ours against the paper" tabindex="0">
+            <table class="replay">
+              <thead><tr><th scope="col">Dataset and source</th><th scope="col">APS</th><th scope="col">Penalized</th><th scope="col">Ratio</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Fitzpatrick Clean, ours</th><td>31.450</td><td>21.315</td><td>17.433</td></tr>
+                <tr class="is-paper"><th scope="row">Fitzpatrick Clean, paper</th><td>34.356</td><td>22.257</td><td>17.481</td></tr>
+                <tr><th scope="row">Fitzpatrick, ours</th><td>86.923</td><td>77.235</td><td>61.038</td></tr>
+                <tr class="is-paper"><th scope="row">Fitzpatrick, paper</th><td>86.373</td><td>72.986</td><td>60.805</td></tr>
+                <tr><th scope="row">CIFAR-100, ours</th><td>29.718</td><td>6.853</td><td>4.531</td></tr>
+                <tr class="is-paper"><th scope="row">CIFAR-100, paper</th><td>29.146</td><td>6.915</td><td>4.442</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">Sum of label costs per set, median of trial means, closest candidate configuration per dataset. Evidence label: released-output replay (C10).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ground-inverse" id="sweep" data-moment="line-carries-colour" data-moment-opts='{"from": "surface", "start": 0.15}'>
+      <div class="wrap">
+        <h2>Cost spread: 4 spreads by 11 table-error levels</h2>
+        <p class="section-lead">The same 200 paired units per dataset, with block costs from {1, 2, 3}, {1, 3, 9}, {1, 10, 100} or a log-normal; at level rho, that share of blocks gets a re-drawn cost. Lists of three give Fitzpatrick Clean, Fitzpatrick and CIFAR-100 in that order.</p>
+        <div class="sweep-bar">
+          <div id="sweep-bar"></div>
+          <div class="sweep-meta">
+            <p class="sweep-title" id="sweep-title" aria-live="polite"></p>
+            <p class="ladder-key"><span>Mean, 95% interval <i class="key-ci"></i></span><span>Simultaneous 95% band, 11 levels <i class="key-sband"></i></span><span>First level, band above zero <i class="key-cross"></i></span><span>Tie margin, 2% of APS cost <i class="key-band"></i></span></p>
+          </div>
+        </div>
+        <div class="sweep" id="sweep-panels" aria-busy="true"></div>
+        <ul class="facts facts--row">
+          <li>From {1, 2, 3} to {1, 10, 100}, the share of the Ratio set's gain over APS that the threshold set keeps falls from 0.937, 0.874 and 0.993 to 0.660, 0.438 and 0.941.</li>
+          <li>Under {1, 10, 100}, an exact table cuts the cost per set by 40.6%, 37.4% and 33.5% of the threshold set's cost; with every block re-drawn, the threshold set is cheaper by 31.1%, 23.5% and 115.2%.</li>
+          <li>With simultaneous bands, the threshold set is first cheaper at rho 1.0, 0.9 and 0.5 under {1, 2, 3} and at 0.7, 0.8 and 0.3 under {1, 10, 100}, on the tested grid.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section ground-surface" id="extension">
+      <div class="wrap">
+        <h2>Costs {1, 2, 3}: Ratio against threshold at 4 error levels</h2>
+        <p class="section-lead">This is the sealed study. Each unit is a fresh split with a fresh cost draw. At rho, the first round(rho x B) blocks get a re-drawn cost, with Python's round, half to even, so rho 0.25 is 2 of 10 blocks on the Fitzpatrick sets. Sets are built with the assumed costs and scored with the true ones.</p>
+        <div class="ladder" id="ladder" aria-busy="true"></div>
+        <p class="ladder-key"><span>Mean over 200 units with its 95% interval <i class="key-ci"></i></span><span>Tie margin: 2% of the mean APS cost either side of zero <i class="key-band"></i></span></p>
+        <ul class="facts facts--row">
+          <li>Exact costs: the Ratio set costs 1.048, 2.816 and 0.175 less per set (95% intervals -1.122 to -0.975, -2.981 to -2.657, -0.182 to -0.168), or 5.3%, 4.2% and 3.8% of the threshold set's cost.</li>
+          <li>Every block re-drawn (0.674, 0.669 and 0.668 of block costs change): the Ratio set costs 0.223, 0.943 and 0.218 more per set, or 1.1%, 1.4% and 4.8% of the threshold set's cost.</li>
+          <li>Against the sealed tie margin (0.702, 1.735 and 0.584 cost units), only the two Fitzpatrick sets at rho 0 and 0.25 clear it; every rho 1 cell and all of CIFAR-100 are ties.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="control">
+      <div class="wrap">
+        <h2>The cost-blind control with costs {1, 2, 3}</h2>
+        <div class="split">
+          <div class="split__text">
+            <p>The threshold set uses the same softmax outputs, calibration fold and coverage target, and no costs. Its size optimality assumes the true conditional probabilities, so here it is an equally informed control, not an optimal one. With exact costs it keeps 0.937, 0.874 and 0.993 of the cost reduction the Ratio set achieves over APS (95% intervals 0.932 to 0.941, 0.867 to 0.881, 0.993 to 0.993).</p>
+            <p>Under these costs most of the drop from APS to Ratio comes from the switch of score family, which the threshold set shares.</p>
+            <h3 class="sub-h">Penalized Conformal and coverage</h3>
+            <ul class="facts facts--after-h">
+              <li>On the sealed lambda grid (0.001 to 10), Penalized Conformal costs more than the threshold set at every sealed rho on every dataset, including with exact costs (+0.708, +6.063 and +1.268 per set).</li>
+              <li>With the grid extended down to 1e-4, Penalized on Fitzpatrick with exact costs is within +0.029 of the threshold set (95% interval -0.080 to +0.143).</li>
+              <li>The paired Ratio-minus-threshold coverage difference has a 95% interval inside -0.0011 to +0.0008 at every sealed rho on every dataset.</li>
+            </ul>
+          </div>
+          <figure class="panel bars-figure" id="bars" role="img" aria-label="Costs {1, 2, 3}, exact table: mean true cost per set for APS, the threshold set and the Ratio set on each dataset."></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ground-surface" id="inspect">
+      <div class="wrap">
+        <h2>Inspect one of 200 paired units, costs {1, 2, 3}</h2>
+        <p class="section-lead">Pick a dataset, an error level and one of the 200 units.</p>
+        <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" class="error-box" hidden>
+          <p><strong>The saved results did not load.</strong> The page needs data.json from the same folder. Check the connection, then try again.</p>
+          <button id="retry" class="btn btn--secondary" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Retry</button>
+        </div>
+        <div id="app" class="app-frame" data-ui hidden></div>
+      </div>
+    </section>
+
+    <section class="section ground-surface" id="spread">
+      <div class="wrap">
+        <h2>One unit against all 200, costs {1, 2, 3}</h2>
+        <div id="app-b" class="app-frame" data-ui aria-busy="true"><p class="status">The comparison loads with the saved results.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="wrap">
+        <h2>Study limits, checks and sources</h2>
+        <div class="split">
+          <div class="split__text">
+            <p class="tabs-lead">What this study did not test, how its numbers were checked, the evidence label of each claim, and the sources.</p>
+            <div class="seg tabs" role="tablist" aria-label="Study limits, checks and sources">
+              <button type="button" role="tab" id="tab-limits" aria-controls="pane-limits" aria-selected="true" data-tab="limits">Limits</button>
+              <button type="button" role="tab" id="tab-checks" aria-controls="pane-checks" aria-selected="false" tabindex="-1" data-tab="checks">Checks</button>
+              <button type="button" role="tab" id="tab-evidence" aria-controls="pane-evidence" aria-selected="false" tabindex="-1" data-tab="evidence">Evidence</button>
+              <button type="button" role="tab" id="tab-sources" aria-controls="pane-sources" aria-selected="false" tabindex="-1" data-tab="sources">Sources</button>
+            </div>
+            <div class="tab-panels">
+              <div class="tab-pane" role="tabpanel" id="pane-limits" aria-labelledby="tab-limits" tabindex="0">
+                <ul>
+                  <li>Synthetic costs, one per label block; costs that vary inside a block and one badly underpriced block were not tested. Scaling every cost by 0.5 to 2.0 cannot move the Ratio set, by its definition.</li>
+                  <li>Table errors are independent re-draws from the same spread. Crossovers and break-even points describe that error model on the tested grid; a user cannot observe rho.</li>
+                  <li>Intervals are conditional Monte Carlo intervals over resplits and cost draws of one fixed set of released outputs from one classifier, not intervals for new data or a new classifier.</li>
+                  <li>Three of the paper's five datasets; ImageNet, iNaturalist and the greedy non-separable methods were not run.</li>
+                  <li>The Penalized result depends on the lambda grid; on the sealed grid its Fitzpatrick pick was the lowest value.</li>
+                </ul>
+              </div>
+              <div class="tab-pane" role="tabpanel" id="pane-checks" aria-labelledby="tab-checks" tabindex="0" hidden>
+                <ul>
+                  <li>Sealed {1, 2, 3} study: a clean rerun in a fresh environment reproduced 51,120 of 51,120 output values to within 1e-12.</li>
+                  <li>Sealed {1, 2, 3} study: a second implementation passed 46 of 46 checks and rejected 10 of 10 planted corruptions of the unit files; with 10,000 bootstrap resamples instead of the sealed 2,000, every interval keeps its sign.</li>
+                  <li>Cost-spread sweep: a second implementation rebuilt all 600 units from the released arrays (351,200 unit-file values, 0 mismatched), passed 77 of 77 checks and rejected 16 of 16 planted corruptions.</li>
+                  <li>Cost-spread sweep: a clean rerun in a fresh environment matched 357,556 of 357,556 output values to within 1e-12.</li>
+                </ul>
+              </div>
+              <div class="tab-pane" role="tabpanel" id="pane-evidence" aria-labelledby="tab-evidence" tabindex="0" hidden>
+                <ol class="claim-list" id="claim-list"><li>The claim list loads with the saved results.</li></ol>
+              </div>
+              <div class="tab-pane" role="tabpanel" id="pane-sources" aria-labelledby="tab-sources" tabindex="0" hidden>
+                <ul>
+                  <li>Paper: Cortes-Gomez, Patino, Byun, Wu, Horvitz and Wilder, <a href="https://arxiv.org/abs/2410.01767">Utility-Directed Conformal Prediction: A Decision-Aware Framework for Actionable Uncertainty Quantification</a>, ICLR.</li>
+                  <li>Threshold set: Sadinle, Lei and Wasserman, <a href="https://arxiv.org/abs/1609.00451">Least Ambiguous Set-Valued Classifiers with Bounded Error Levels</a>, JASA.</li>
+                  <li>Code: <a href="https://github.com/cmpatino/utility_driven_prediction">cmpatino/utility_driven_prediction</a>, MIT licence.</li>
+                  <li>Released outputs: <a href="https://huggingface.co/datasets/cmpatino/utility_driven_prediction">cmpatino/utility_driven_prediction on Hugging Face</a>, MIT licence.</li>
+                  <li>Fonts: Epilogue and Spectral, SIL Open Font License. Icons: Lucide, ISC licence. Scroll moment: tasteskill, MIT licence.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <figure class="panel evidence-figure" id="evidence" role="img" aria-label="The claims on this page grouped by evidence label."></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing" id="contact">
+    <div class="wrap">
+      <div class="close split">
+        <div class="split__text">
+          <h2>Unit records with a data hash</h2>
+          <p>Open a unit, compare the Ratio set with the threshold set at any error level, and download the record with its data hash.</p>
+          <a class="btn btn--primary" href="#inspect">Compare prediction sets <svg class="m-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <dl class="record-fields">
+          <dt>Unit</dt><dd>Dataset, unit number and error level of the sealed {1, 2, 3} study</dd>
+          <dt>Costs</dt><dd>The true cost of every block and how many got a different assumed cost</dd>
+          <dt>Methods</dt><dd>True cost, set size and coverage for APS, the threshold set, the Ratio set and Penalized Conformal with its lambda</dd>
+          <dt>Provenance</dt><dd>The sealed run, the unit file sha256, the data sha256 and the claim ids; tools/check_export.py checks all of them</dd>
+        </dl>
+      </div>
+      <div class="directory">
+        <div class="directory__cols">
+          <div>
+            <h3>The paper</h3>
+            <ul><li><a href="#paper">Method</a></li><li><a href="#replay">Replay</a></li></ul>
+          </div>
+          <div>
+            <h3>Our study</h3>
+            <ul><li><a href="%BASE_URL%source/">Code and saved evidence</a></li><li><a href="#sweep">Cost spread</a></li><li><a href="#extension">Error levels</a></li><li><a href="#control">Control</a></li><li><a href="#limits">Limits</a></li></ul>
+          </div>
+        </div>
+        <div class="legal">
+          <p>An independent study of Utility-Directed Conformal Prediction (Cortes-Gomez et al.); not affiliated with or endorsed by its authors.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+{
+ "validator": "validate/validate_replay.py",
+ "label": "separately implemented local validation",
+ "run": "results/runs/replay-cifar-1",
+ "inputs": {
+  "results/runs/replay-cifar-1/C5-iterations.jsonl": "9f46f425fb50403f4d6a2c8aa5a0cc7d40c50c991e0c9afbf8be22b5da81dc96",
+  "results/runs/replay-cifar-1/C6-iterations.jsonl": "e070f41f01ea2f0ed5215ec8c27779a00207aaefbbcc44d09d9b26743f60b1a2",
+  "results/runs/replay-cifar-1/C2-fresh-iterations.jsonl": "c33d2a5f0dd45aa5aa63f624d5f581dbbabdd14afa40fda2e1d659274e11d3d2",
+  "results/runs/replay-cifar-1/C6-fresh-iterations.jsonl": "3304dc3b766ff163181cdbfa73451d3a2617fa47831db9115ddebf99098689ba",
+  "results/runs/replay-cifar-1/C5-summary.json": "dc97a3401ace8ef8fadb9bea869d1f96f4708642b764705d79abf2a61b66413e",
+  "results/runs/replay-cifar-1/C6-summary.json": "f3de931b27f53329f5479a89bfc5d91e082f7f12fb33bd20c032015e4f3b2e60",
+  "results/runs/replay-cifar-1/C2-fresh-summary.json": "7e94e5b5c20933d714a0ea154454fba0d07a36a736bfc5a80711510a77223d51",
+  "results/runs/replay-cifar-1/C6-fresh-summary.json": "5fd3f1657e7f142d7667f787580cbd43e58632b6a3cb8794cdc583a38dd49d05"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal: no file sealed in results/freeze.json has changed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run: exactly the four registered candidates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5: summary header (lambdas, fresh flag, seed 42, 10 trials)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5: exactly the registered cells (14: datasets x folds x methods x lambdas)",
+   "ok": true,
+   "detail": "14 found"
+  },
+  {
+   "name": "C5: every cell holds trials 0..9 once each",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5: rows appear in trial order within each cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5: block costs in {1,2,3} with 20 (CIFAR-100) or 10 (Fitzpatrick) blocks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5: stale flag never set on trial 0 or in a fresh-score replay; a stale row calibrates on trial 0's costs, every other row on its own",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5: each trial has one validation and one test row with the same cost draw",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5: coverage in [0, 1] and size <= mean set cost <= 3 x size (costs 1 to 3)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5: every summary cell (median of means, SD, mean coverage, median size, trial and stale counts) recomputed from the iteration file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6: summary header (lambdas, fresh flag, seed 42, 10 trials)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6: exactly the registered cells (6: datasets x folds x methods x lambdas)",
+   "ok": true,
+   "detail": "6 found"
+  },
+  {
+   "name": "C6: every cell holds trials 0..9 once each",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6: rows appear in trial order within each cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6: block costs in {1,2,3} with 20 (CIFAR-100) or 10 (Fitzpatrick) blocks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6: stale flag never set on trial 0 or in a fresh-score replay; a stale row calibrates on trial 0's costs, every other row on its own",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6: each trial has one validation and one test row with the same cost draw",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6: coverage in [0, 1] and size <= mean set cost <= 3 x size (costs 1 to 3)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6: every summary cell (median of means, SD, mean coverage, median size, trial and stale counts) recomputed from the iteration file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2-fresh: summary header (lambdas, fresh flag, seed 42, 10 trials)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2-fresh: exactly the registered cells (12: datasets x folds x methods x lambdas)",
+   "ok": true,
+   "detail": "12 found"
+  },
+  {
+   "name": "C2-fresh: every cell holds trials 0..9 once each",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2-fresh: rows appear in trial order within each cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2-fresh: block costs in {1,2,3} with 20 (CIFAR-100) or 10 (Fitzpatrick) blocks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2-fresh: stale flag never set on trial 0 or in a fresh-score replay; a stale row calibrates on trial 0's costs, every other row on its own",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2-fresh: each trial has one validation and one test row with the same cost draw",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2-fresh: coverage in [0, 1] and size <= mean set cost <= 3 x size (costs 1 to 3)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2-fresh: every summary cell (median of means, SD, mean coverage, median size, trial and stale counts) recomputed from the iteration file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6-fresh: summary header (lambdas, fresh flag, seed 42, 10 trials)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6-fresh: exactly the registered cells (6: datasets x folds x methods x lambdas)",
+   "ok": true,
+   "detail": "6 found"
+  },
+  {
+   "name": "C6-fresh: every cell holds trials 0..9 once each",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6-fresh: rows appear in trial order within each cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6-fresh: block costs in {1,2,3} with 20 (CIFAR-100) or 10 (Fitzpatrick) blocks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6-fresh: stale flag never set on trial 0 or in a fresh-score replay; a stale row calibrates on trial 0's costs, every other row on its own",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6-fresh: each trial has one validation and one test row with the same cost draw",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6-fresh: coverage in [0, 1] and size <= mean set cost <= 3 x size (costs 1 to 3)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6-fresh: every summary cell (median of means, SD, mean coverage, median size, trial and stale counts) recomputed from the iteration file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "BASELINE_FIDELITY.md: all 13 reported medians equal the recomputed cells at 3 decimals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "BASELINE_FIDELITY.md: all 4 reported mean coverages match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "BASELINE_FIDELITY.md: all 4 reported Penalized lambda 0.01 coverage ranges match the per-trial test rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5: ordering Base > Penalized (lambda 0.01) > Ratio on the test fold",
+   "ok": true,
+   "detail": "[29.7182, 6.85292, 4.531359999999999]"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: two C5 Ratio test trials swapped in the iteration file",
+   "rejected": true,
+   "failed_checks": [
+    "C5: rows appear in trial order within each cell"
+   ]
+  },
+  {
+   "name": "score change: one middle C5 Penalized lambda 0.01 trial mean raised by 0.01",
+   "rejected": true,
+   "failed_checks": [
+    "C5: every summary cell (median of means, SD, mean coverage, median size, trial and stale counts) recomputed from the iteration file",
+    "BASELINE_FIDELITY.md: all 13 reported medians equal the recomputed cells at 3 decimals"
+   ]
+  },
+  {
+   "name": "score change: C6-fresh Ratio test median lowered by 0.05 in the summary",
+   "rejected": true,
+   "failed_checks": [
+    "C6-fresh: every summary cell (median of means, SD, mean coverage, median size, trial and stale counts) recomputed from the iteration file"
+   ]
+  },
+  {
+   "name": "membership change: one C6 Base test trial dropped",
+   "rejected": true,
+   "failed_checks": [
+    "C6: every cell holds trials 0..9 once each",
+    "C6: each trial has one validation and one test row with the same cost draw",
+    "C6: every summary cell (median of means, SD, mean coverage, median size, trial and stale counts) recomputed from the iteration file",
+    "BASELINE_FIDELITY.md: all 13 reported medians equal the recomputed cells at 3 decimals"
+   ]
+  },
+  {
+   "name": "membership change: C2-fresh Fitzpatrick Ratio trial 4 replaced by a copy of trial 3",
+   "rejected": true,
+   "failed_checks": [
+    "C2-fresh: each trial has one validation and one test row with the same cost draw",
+    "C2-fresh: every summary cell (median of means, SD, mean coverage, median size, trial and stale counts) recomputed from the iteration file"
+   ]
+  },
+  {
+   "name": "label flip: one C5 Ratio row relabelled as Cumulative",
+   "rejected": true,
+   "failed_checks": [
+    "C5: every cell holds trials 0..9 once each",
+    "C5: rows appear in trial order within each cell",
+    "C5: stale flag never set on trial 0 or in a fresh-score replay; a stale row calibrates on trial 0's costs, every other row on its own",
+    "C5: each trial has one validation and one test row with the same cost draw"
+   ]
+  },
+  {
+   "name": "label flip: one C6 Penalized test row relabelled as validation",
+   "rejected": true,
+   "failed_checks": [
+    "C6: every cell holds trials 0..9 once each",
+    "C6: each trial has one validation and one test row with the same cost draw",
+    "C6: every summary cell (median of means, SD, mean coverage, median size, trial and stale counts) recomputed from the iteration file",
+    "BASELINE_FIDELITY.md: all 13 reported medians equal the recomputed cells at 3 decimals"
+   ]
+  },
+  {
+   "name": "label flip: stale-calibration flag set on one fresh-score row",
+   "rejected": true,
+   "failed_checks": [
+    "C6-fresh: stale flag never set on trial 0 or in a fresh-score replay; a stale row calibrates on trial 0's costs, every other row on its own",
+    "C6-fresh: every summary cell (median of means, SD, mean coverage, median size, trial and stale counts) recomputed from the iteration file"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "C5|CIFAR100|Cumulative|lambda 0.0": 29.7182,
+   "C5|CIFAR100|Cumulative|lambda 0.001": 15.291599999999999,
+   "C5|CIFAR100|Cumulative|lambda 0.01": 6.85292,
+   "C5|CIFAR100|Cumulative|lambda 0.1": 6.27704,
+   "C5|CIFAR100|Cumulative|lambda 1.0": 6.5426400000000005,
+   "C5|CIFAR100|Cumulative|lambda 10.0": 6.565239999999999,
+   "C5|CIFAR100|NeymanPearson|lambda 0.0": 4.531359999999999,
+   "C6|CIFAR100|Cumulative|lambda 0.0": 27.42708,
+   "C6|CIFAR100|Cumulative|lambda 0.01": 7.13248,
+   "C6|CIFAR100|NeymanPearson|lambda 0.0": 4.2706800000000005,
+   "C2-fresh|Fitzpatrick|Cumulative|lambda 0.0": 86.9231441048035,
+   "C2-fresh|Fitzpatrick|Cumulative|lambda 0.01": 77.59563318777293,
+   "C2-fresh|Fitzpatrick|NeymanPearson|lambda 0.0": 62.92489082969432,
+   "C2-fresh|FitzpatrickClean|Cumulative|lambda 0.0": 31.44970760233918,
+   "C2-fresh|FitzpatrickClean|Cumulative|lambda 0.01": 23.325730994152046,
+   "C2-fresh|FitzpatrickClean|NeymanPearson|lambda 0.0": 17.281286549707602,
+   "C6-fresh|CIFAR100|Cumulative|lambda 0.0": 27.42708,
+   "C6-fresh|CIFAR100|Cumulative|lambda 0.01": 7.02076,
+   "C6-fresh|CIFAR100|NeymanPearson|lambda 0.0": 4.3539200000000005
+  }
+ },
+ "notes": [
+  "The Table 4 replay is a secondary measure; the primary endpoint of PROTOCOL.md is validated in extension-validation.json. Here 'primary_endpoint' holds the recomputed Table 4 statistic (median over 10 trials of the test-fold mean set cost) for every test cell.",
+  "Not done: rebuilding individual trials from the released softmax arrays; that needs the authors' seeded loop order and is covered for the extension's own sets in extension-validation.json."
+ ]
+}

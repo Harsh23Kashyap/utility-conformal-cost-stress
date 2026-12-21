@@ -1,0 +1,256 @@
+{
+ "label": "actual local execution",
+ "registered": false,
+ "run": "results/runs/extension-1",
+ "n_boot": 10000,
+ "bootstrap_seed": 20261209,
+ "datasets": {
+  "FitzpatrickClean": {
+   "n_units": 200,
+   "n_blocks": 10,
+   "share_thr": {
+    "estimate": 0.936528181841359,
+    "ci95": [
+     0.9319797051804878,
+     0.9409243640731425
+    ]
+   },
+   "ratio": {
+    "rho0.0": {
+     "delta_vs_thr": -1.048245614035088,
+     "ci95": [
+      -1.1234347953216375,
+      -0.9742893274853806
+     ],
+     "registered_ci95": [
+      -1.1218216374269008,
+      -0.9752621345029241
+     ],
+     "registered_reading": "sign clear, beyond the 2% margin"
+    },
+    "rho0.25": {
+     "delta_vs_thr": -0.8339707602339185,
+     "ci95": [
+      -0.9170932748538014,
+      -0.7525307017543864
+     ],
+     "registered_ci95": [
+      -0.9135975146198834,
+      -0.7499662280701757
+     ],
+     "registered_reading": "sign clear, beyond the 2% margin"
+    },
+    "rho0.5": {
+     "delta_vs_thr": -0.45476608187134515,
+     "ci95": [
+      -0.5382586257309943,
+      -0.3720808479532163
+     ],
+     "registered_ci95": [
+      -0.5340309941520472,
+      -0.37154634502924
+     ],
+     "registered_reading": "sign clear, inside the 2% margin"
+    },
+    "rho1.0": {
+     "delta_vs_thr": 0.2230292397660818,
+     "ci95": [
+      0.1339115497076023,
+      0.31518728070175434
+     ],
+     "registered_ci95": [
+      0.1282536549707604,
+      0.31642529239766093
+     ],
+     "registered_reading": "sign clear, inside the 2% margin"
+    }
+   },
+   "penalized_lambda_counts": {
+    "rho0.0": {
+     "0.001": 200
+    },
+    "rho0.25": {
+     "0.001": 200
+    },
+    "rho0.5": {
+     "0.001": 200
+    },
+    "rho1.0": {
+     "0.001": 200
+    }
+   },
+   "blocks_changed_fraction": {
+    "rho0.0": 0.0,
+    "rho0.25": 0.125,
+    "rho0.5": 0.335,
+    "rho1.0": 0.674
+   },
+   "equivalence_margin": 0.7022697076023391
+  },
+  "Fitzpatrick": {
+   "n_units": 200,
+   "n_blocks": 10,
+   "share_thr": {
+    "estimate": 0.8743074290080622,
+    "ci95": [
+     0.867100009422239,
+     0.8815844085524169
+    ]
+   },
+   "ratio": {
+    "rho0.0": {
+     "delta_vs_thr": -2.8158209606986895,
+     "ci95": [
+      -2.9837768558951954,
+      -2.64733155021834
+     ],
+     "registered_ci95": [
+      -2.9805768558951953,
+      -2.656662117903929
+     ],
+     "registered_reading": "sign clear, beyond the 2% margin"
+    },
+    "rho0.25": {
+     "delta_vs_thr": -2.174755458515284,
+     "ci95": [
+      -2.3611289301310046,
+      -1.9867902838427947
+     ],
+     "registered_ci95": [
+      -2.3570720524017474,
+      -1.9827711790393026
+     ],
+     "registered_reading": "sign clear, beyond the 2% margin"
+    },
+    "rho0.5": {
+     "delta_vs_thr": -1.0147991266375544,
+     "ci95": [
+      -1.201013864628821,
+      -0.8283356986899559
+     ],
+     "registered_ci95": [
+      -1.2086906113537121,
+      -0.8108763100436673
+     ],
+     "registered_reading": "sign clear, inside the 2% margin"
+    },
+    "rho1.0": {
+     "delta_vs_thr": 0.9426812227074235,
+     "ci95": [
+      0.7254789301310042,
+      1.1619350436681222
+     ],
+     "registered_ci95": [
+      0.7227635371179041,
+      1.1630082969432316
+     ],
+     "registered_reading": "sign clear, inside the 2% margin"
+    }
+   },
+   "penalized_lambda_counts": {
+    "rho0.0": {
+     "0.001": 200
+    },
+    "rho0.25": {
+     "0.001": 199,
+     "0.01": 1
+    },
+    "rho0.5": {
+     "0.001": 200
+    },
+    "rho1.0": {
+     "0.001": 200
+    }
+   },
+   "blocks_changed_fraction": {
+    "rho0.0": 0.0,
+    "rho0.25": 0.1265,
+    "rho0.5": 0.33399999999999996,
+    "rho1.0": 0.669
+   },
+   "equivalence_margin": 1.7349831441048034
+  },
+  "CIFAR100": {
+   "n_units": 200,
+   "n_blocks": 20,
+   "share_thr": {
+    "estimate": 0.9929407659832651,
+    "ci95": [
+     0.9926429892884956,
+     0.9932370091973018
+    ]
+   },
+   "ratio": {
+    "rho0.0": {
+     "delta_vs_thr": -0.174934,
+     "ci95": [
+      -0.18209340999999998,
+      -0.16784620000000003
+     ],
+     "registered_ci95": [
+      -0.18227100000000002,
+      -0.16817360000000003
+     ],
+     "registered_reading": "sign clear, inside the 2% margin"
+    },
+    "rho0.25": {
+     "delta_vs_thr": -0.07633400000000004,
+     "ci95": [
+      -0.08630911000000005,
+      -0.06634020000000003
+     ],
+     "registered_ci95": [
+      -0.08685639000000009,
+      -0.06636107000000006
+     ],
+     "registered_reading": "sign clear, inside the 2% margin"
+    },
+    "rho0.5": {
+     "delta_vs_thr": 0.028257599999999963,
+     "ci95": [
+      0.015821059999999932,
+      0.04022447999999995
+     ],
+     "registered_ci95": [
+      0.015487829999999937,
+      0.040609959999999924
+     ],
+     "registered_reading": "sign clear, inside the 2% margin"
+    },
+    "rho1.0": {
+     "delta_vs_thr": 0.21846999999999994,
+     "ci95": [
+      0.20199655,
+      0.23476251999999997
+     ],
+     "registered_ci95": [
+      0.20232373999999992,
+      0.23512572999999995
+     ],
+     "registered_reading": "sign clear, inside the 2% margin"
+    }
+   },
+   "penalized_lambda_counts": {
+    "rho0.0": {
+     "0.1": 200
+    },
+    "rho0.25": {
+     "0.1": 200
+    },
+    "rho0.5": {
+     "0.1": 200
+    },
+    "rho1.0": {
+     "0.1": 200
+    }
+   },
+   "blocks_changed_fraction": {
+    "rho0.0": 0.0,
+    "rho0.25": 0.16924999999999998,
+    "rho0.5": 0.335,
+    "rho1.0": 0.6679999999999999
+   },
+   "equivalence_margin": 0.584051216
+  }
+ }
+}

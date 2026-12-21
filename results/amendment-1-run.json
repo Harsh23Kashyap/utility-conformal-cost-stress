@@ -1,0 +1,20 @@
+{
+ "ran": true,
+ "command": "cd <toolkit> && PRT_HEAVY_GB=2 python3 -m prt heavy -- <package>/environment/.venv/bin/python -B <package>/scripts/run_amendment.py launch amendment-1 (<package> is the absolute path of this package, <toolkit> the toolkit folder beside it)",
+ "started": "2026-12-14T04:05:48Z",
+ "finished": "2026-12-14T04:16:26Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/runs/amendment-1/summary.json",
+  "results/runs/amendment-1/FitzpatrickClean-units.jsonl",
+  "results/runs/amendment-1/Fitzpatrick-units.jsonl",
+  "results/runs/amendment-1/CIFAR100-units.jsonl",
+  "results/runs/amendment-1/progress.jsonl",
+  "results/runs/amendment-1/run.json",
+  "results/runs/amendment-1/receipt.json.gz"
+ ],
+ "receipts": 1,
+ "amendment": "AMENDMENT-1.md",
+ "seal": "results/freeze-amendment-1.json",
+ "note": "Run record for AMENDMENT-1. results/extension-run.json is the first record of the sealed extension and is left unchanged. started and finished are wall-clock times of the heavy wrapper; the child took 637.9 s (run.json) and got a slot without waiting. The receipt records local absolute paths in cmd and cwd by design; keep it out of public bundles."
+}

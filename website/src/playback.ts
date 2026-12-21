@@ -1,0 +1,23 @@
+// Finite, user-started playback that pauses on hidden tabs and is skipped under reduced motion.
+export const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+export class Playback {
+  private timer: number | undefined;
+  private step = 0;
+  constructor(private steps: number, private intervalMs: number, private onStep: (i: number) => void, private onState: (s: "playing" | "paused" | "done") => void) {
+    document.addEventListener("visibilitychange", () => { if (document.hidden) this.pause(); });
+  }
+  play(): void {
+    if (reducedMotion.matches) { this.jump(this.steps - 1); return; }
+    if (this.timer !== undefined) return;
+    this.onState("playing");
+    this.timer = window.setInterval(() => {
+      if (this.step >= this.steps - 1) { this.stop("done"); return; }
+      this.jump(this.step + 1);
+    }, this.intervalMs);
+  }
+  pause(): void { if (this.timer !== undefined) this.stop("paused"); }
+  reset(): void { this.stop("paused"); this.jump(0); }
+  jump(i: number): void { this.step = Math.max(0, Math.min(i, this.steps - 1)); this.onStep(this.step); }
+  private stop(state: "paused" | "done"): void { window.clearInterval(this.timer); this.timer = undefined; this.onState(state); }
+}

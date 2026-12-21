@@ -1,0 +1,18 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-09T01:36:52+0530",
+ "files": {
+  "PROTOCOL.md": "a4b0911856c60704efc68b3f9297f0f31b3447fa054df590f6a783a82fd527db",
+  "environment/pyproject.toml": "bb4b328e4b254244c426ab023ca1a25909d0809676f49f2b6fa6247b6d5866e0",
+  "environment/uv.lock": "ae08ea1667c3a097c6e60cf2c6e970c7e22b9f15bc9202b53c5f8466b59f2ba0",
+  "scripts/author_equivalence.py": "d6f77dfd17681eea099101e3f8ae4c3607246390b2d0f7a67abe2f0208505acd",
+  "scripts/author_main_shim.py": "60e6d3e9621249b501231ffecefc5493da4a2c7739134b442922f21738c5fcb9",
+  "scripts/dev_discrimination.py": "2f135e2371b2ee2a3aa8ba193ee0a3b750eb5f09294c43f5130d0974550c52c7",
+  "scripts/replay_table4.py": "d4601ed9aaa61b633647b09c878bcc9d8703e762024564b2a0687a9aed5865c2",
+  "scripts/run_sealed.py": "765a378b888fd8acadab7529590c45f51d5a9a5591656aa56fed90c925844367",
+  "src/udcp/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/udcp/replay.py": "ddd362ce0777ab049f07548a07d9092191ec3929429f93894757d298deac2f54",
+  "src/udcp/stress.py": "10a484c516a8b1320095d7dd7a3bb3b4331209dbba554e6ccec79e1babf3caae",
+  "tests/test_udcp.py": "0600931543e108fc229acbc37f8a3bbc897128a1817221fa489c2d6a5a299949"
+ }
+}

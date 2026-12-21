@@ -1,0 +1,18 @@
+{
+ "ran": true,
+ "command": "cd <toolkit> && python3 -m prt heavy -- <package>/environment/.venv/bin/python <package>/scripts/run_sealed.py launch extension extension-1 (<package> is the absolute path of this package, <toolkit> the toolkit folder beside it)",
+ "started": "2026-12-08T20:09:34Z",
+ "finished": "2026-12-08T20:17:15Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/runs/extension-1/summary.json",
+  "results/runs/extension-1/FitzpatrickClean-units.jsonl",
+  "results/runs/extension-1/Fitzpatrick-units.jsonl",
+  "results/runs/extension-1/CIFAR100-units.jsonl",
+  "results/runs/extension-1/progress.jsonl",
+  "results/runs/extension-1/run.json",
+  "results/runs/extension-1/receipt.json.gz"
+ ],
+ "receipts": 1,
+ "note": "started and finished are wall-clock times of the heavy wrapper, which includes any wait for a slot; the child process took 419.9 s (run.json). The receipt records local absolute paths in cmd and cwd by design; keep it out of public bundles."
+}

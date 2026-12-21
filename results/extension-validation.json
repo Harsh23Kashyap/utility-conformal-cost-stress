@@ -1,0 +1,482 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "run": "results/runs/extension-1",
+ "inputs": {
+  "results/runs/extension-1/summary.json": "5f015392d3545d39dbad2b0c815a34835b20aafc23ac4d78c9d03251472b9911",
+  "results/runs/extension-1/FitzpatrickClean-units.jsonl": "f581fa1a8aeb082671ac4e51cfe15ce8309ea18c52ea0ebeb73ff08b3d980d6b",
+  "results/runs/extension-1/Fitzpatrick-units.jsonl": "fd0cba14bf34213ffd06bdd9513e1abcdb3c435aa5190013853163deb1089d59",
+  "results/runs/extension-1/CIFAR100-units.jsonl": "fedde7f48877b68241a7f34ecbfde63e19ee5a093d1e17c93e60f2d52f2b0a90",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_fitzpatrick_clean/model_predictions.npy": "76afbe76d8b8fa093ce48a4814645865e5ea4f81d4a4a6ebd6506179579091b4",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_fitzpatrick_clean/labels.npy": "70b7ca0b65d38250180f0ce8a71315ceaf84bc367a45ebca25c76ce5bce88763",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_fitzpatrick/model_predictions.npy": "e89620feee7e1d4c08a5b3dcae869bc62e2ee657cdb0eb5ba95b3e5f870282d4",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_fitzpatrick/labels.npy": "89baefb5bdb76f06e97af74564d29d5711d19ebc2eaf8b54d91891a30f2c0789",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_cifar/model_predictions.npy": "ce6ef9d8f890552b9e5b4604bd34af51abb61238d7c8e23af26e727dd88ec443",
+  "cache/datasets/hf-cmpatino-utility_driven_prediction-fe7136c/init_scores_cifar/labels.npy": "233cdd4afc94cd00f3ddec6f8640168bf76a6872168cf6c5a9990ac9f144be3b"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "released arrays: sha256 equals the pinned value for all 6 files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal: no file sealed in results/freeze.json has changed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary: registered constants (200 units, rho grid, lambda grid, alpha 0.1, entropy, 2,000 resamples)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary: exactly the three registered datasets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: shape of released arrays",
+   "ok": true,
+   "detail": "4709 x 48"
+  },
+  {
+   "name": "FitzpatrickClean: unit ids are 0..199 in order, no gaps or repeats",
+   "ok": true,
+   "detail": "200 units"
+  },
+  {
+   "name": "FitzpatrickClean: every unit has exactly the registered methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: test-fold split size 855; cost, size and coverage times n_test are integers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: coverage in [0, 1] and min block cost x size <= true cost <= max block cost x size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: block costs in {1,2,3}, 10 blocks, blocks_changed 0 at rho 0, nested caps round(rho B), Ratio and Penalized share the assumed costs, lambda in grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: summary mean_true_cost equals the mean over unit files for all 10 methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: summary mean_coverage equals the mean over unit files for all 10 methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: summary mean_size equals the mean over unit files for all 10 methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: primary endpoint Delta, shares S(rho) and S_THR recomputed from unit files equal summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: bootstrap 95% intervals recomputed independently agree within 20% of half-width",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: discordant unit counts equal summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: identity S(rho) - S_THR = -Delta / mean(Base - Ratio(c)), and S(0) = 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FitzpatrickClean: sets, true costs, coverage, size, lambda and blocks_changed of units [0, 49, 100, 150, 199] rebuilt from released softmax match the unit file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: shape of released arrays",
+   "ok": true,
+   "detail": "8289 x 114"
+  },
+  {
+   "name": "Fitzpatrick: unit ids are 0..199 in order, no gaps or repeats",
+   "ok": true,
+   "detail": "200 units"
+  },
+  {
+   "name": "Fitzpatrick: every unit has exactly the registered methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: test-fold split size 1145; cost, size and coverage times n_test are integers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: coverage in [0, 1] and min block cost x size <= true cost <= max block cost x size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: block costs in {1,2,3}, 10 blocks, blocks_changed 0 at rho 0, nested caps round(rho B), Ratio and Penalized share the assumed costs, lambda in grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: summary mean_true_cost equals the mean over unit files for all 10 methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: summary mean_coverage equals the mean over unit files for all 10 methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: summary mean_size equals the mean over unit files for all 10 methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: primary endpoint Delta, shares S(rho) and S_THR recomputed from unit files equal summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: bootstrap 95% intervals recomputed independently agree within 20% of half-width",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: discordant unit counts equal summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: identity S(rho) - S_THR = -Delta / mean(Base - Ratio(c)), and S(0) = 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Fitzpatrick: sets, true costs, coverage, size, lambda and blocks_changed of units [0, 49, 100, 150, 199] rebuilt from released softmax match the unit file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: shape of released arrays",
+   "ok": true,
+   "detail": "50000 x 100"
+  },
+  {
+   "name": "CIFAR100: unit ids are 0..199 in order, no gaps or repeats",
+   "ok": true,
+   "detail": "200 units"
+  },
+  {
+   "name": "CIFAR100: every unit has exactly the registered methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: test-fold split size 12500; cost, size and coverage times n_test are integers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: coverage in [0, 1] and min block cost x size <= true cost <= max block cost x size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: block costs in {1,2,3}, 20 blocks, blocks_changed 0 at rho 0, nested caps round(rho B), Ratio and Penalized share the assumed costs, lambda in grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: summary mean_true_cost equals the mean over unit files for all 10 methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: summary mean_coverage equals the mean over unit files for all 10 methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: summary mean_size equals the mean over unit files for all 10 methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: primary endpoint Delta, shares S(rho) and S_THR recomputed from unit files equal summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: bootstrap 95% intervals recomputed independently agree within 20% of half-width",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: discordant unit counts equal summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: identity S(rho) - S_THR = -Delta / mean(Base - Ratio(c)), and S(0) = 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CIFAR100: sets, true costs, coverage, size, lambda and blocks_changed of units [0, 49, 100, 150, 199] rebuilt from released softmax match the unit file",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two unit lines in Fitzpatrick",
+   "rejected": true,
+   "failed_checks": [
+    "Fitzpatrick: unit ids are 0..199 in order, no gaps or repeats"
+   ]
+  },
+  {
+   "name": "reorder: relabel unit ids 0 and 1 in CIFAR-100 (content kept in place)",
+   "rejected": true,
+   "failed_checks": [
+    "CIFAR100: unit ids are 0..199 in order, no gaps or repeats"
+   ]
+  },
+  {
+   "name": "score change: one unit's Ratio rho 1 true cost raised by one cost unit on one test point",
+   "rejected": true,
+   "failed_checks": [
+    "FitzpatrickClean: summary mean_true_cost equals the mean over unit files for all 10 methods",
+    "FitzpatrickClean: primary endpoint Delta, shares S(rho) and S_THR recomputed from unit files equal summary"
+   ]
+  },
+  {
+   "name": "score change: sign of CIFAR-100 Delta at rho 0.5 flipped in summary.json",
+   "rejected": true,
+   "failed_checks": [
+    "CIFAR100: primary endpoint Delta, shares S(rho) and S_THR recomputed from unit files equal summary"
+   ]
+  },
+  {
+   "name": "membership change: one Fitzpatrick unit dropped",
+   "rejected": true,
+   "failed_checks": [
+    "Fitzpatrick: unit ids are 0..199 in order, no gaps or repeats",
+    "Fitzpatrick: summary mean_true_cost equals the mean over unit files for all 10 methods",
+    "Fitzpatrick: summary mean_coverage equals the mean over unit files for all 10 methods",
+    "Fitzpatrick: summary mean_size equals the mean over unit files for all 10 methods"
+   ]
+  },
+  {
+   "name": "membership change: Fitzpatrick Clean unit 6 replaced by a copy of unit 5",
+   "rejected": true,
+   "failed_checks": [
+    "FitzpatrickClean: summary mean_true_cost equals the mean over unit files for all 10 methods",
+    "FitzpatrickClean: summary mean_coverage equals the mean over unit files for all 10 methods",
+    "FitzpatrickClean: summary mean_size equals the mean over unit files for all 10 methods",
+    "FitzpatrickClean: primary endpoint Delta, shares S(rho) and S_THR recomputed from unit files equal summary"
+   ]
+  },
+  {
+   "name": "membership change: Fitzpatrick Clean unit 150 results taken from the other dataset",
+   "rejected": true,
+   "failed_checks": [
+    "FitzpatrickClean: test-fold split size 855; cost, size and coverage times n_test are integers",
+    "FitzpatrickClean: summary mean_true_cost equals the mean over unit files for all 10 methods",
+    "FitzpatrickClean: summary mean_coverage equals the mean over unit files for all 10 methods",
+    "FitzpatrickClean: summary mean_size equals the mean over unit files for all 10 methods"
+   ]
+  },
+  {
+   "name": "label flip: method labels THR and Ratio rho 1 swapped in 40 CIFAR-100 units",
+   "rejected": true,
+   "failed_checks": [
+    "CIFAR100: block costs in {1,2,3}, 20 blocks, blocks_changed 0 at rho 0, nested caps round(rho B), Ratio and Penalized share the assumed costs, lambda in grid",
+    "CIFAR100: summary mean_true_cost equals the mean over unit files for all 10 methods",
+    "CIFAR100: summary mean_coverage equals the mean over unit files for all 10 methods",
+    "CIFAR100: summary mean_size equals the mean over unit files for all 10 methods"
+   ]
+  },
+  {
+   "name": "label flip: 5% of released Fitzpatrick Clean class labels shifted by one",
+   "rejected": true,
+   "failed_checks": [
+    "FitzpatrickClean: sets, true costs, coverage, size, lambda and blocks_changed of units [0, 1] rebuilt from released softmax match the unit file"
+   ]
+  },
+  {
+   "name": "label flip: the two Fitzpatrick unit files swapped",
+   "rejected": true,
+   "failed_checks": [
+    "FitzpatrickClean: test-fold split size 855; cost, size and coverage times n_test are integers",
+    "FitzpatrickClean: summary mean_true_cost equals the mean over unit files for all 10 methods",
+    "FitzpatrickClean: summary mean_coverage equals the mean over unit files for all 10 methods",
+    "FitzpatrickClean: summary mean_size equals the mean over unit files for all 10 methods"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "FitzpatrickClean": {
+    "rho0.0": {
+     "delta_vs_thr": -1.048245614035088,
+     "ci95": [
+      -1.1218216374269008,
+      -0.9752621345029241
+     ]
+    },
+    "rho0.25": {
+     "delta_vs_thr": -0.8339707602339185,
+     "ci95": [
+      -0.9135975146198834,
+      -0.7499662280701757
+     ]
+    },
+    "rho0.5": {
+     "delta_vs_thr": -0.45476608187134515,
+     "ci95": [
+      -0.5340309941520472,
+      -0.37154634502924
+     ]
+    },
+    "rho1.0": {
+     "delta_vs_thr": 0.2230292397660818,
+     "ci95": [
+      0.12825365497076038,
+      0.31642529239766093
+     ]
+    }
+   },
+   "Fitzpatrick": {
+    "rho0.0": {
+     "delta_vs_thr": -2.8158209606986895,
+     "ci95": [
+      -2.9805768558951953,
+      -2.656662117903929
+     ]
+    },
+    "rho0.25": {
+     "delta_vs_thr": -2.174755458515284,
+     "ci95": [
+      -2.3570720524017474,
+      -1.9827711790393026
+     ]
+    },
+    "rho0.5": {
+     "delta_vs_thr": -1.0147991266375544,
+     "ci95": [
+      -1.2086906113537124,
+      -0.8108763100436673
+     ]
+    },
+    "rho1.0": {
+     "delta_vs_thr": 0.9426812227074235,
+     "ci95": [
+      0.7227635371179041,
+      1.1630082969432316
+     ]
+    }
+   },
+   "CIFAR100": {
+    "rho0.0": {
+     "delta_vs_thr": -0.174934,
+     "ci95": [
+      -0.18227100000000002,
+      -0.16817360000000003
+     ]
+    },
+    "rho0.25": {
+     "delta_vs_thr": -0.07633400000000004,
+     "ci95": [
+      -0.08685639000000009,
+      -0.06636107000000006
+     ]
+    },
+    "rho0.5": {
+     "delta_vs_thr": 0.028257599999999963,
+     "ci95": [
+      0.015487829999999937,
+      0.040609959999999924
+     ]
+    },
+    "rho1.0": {
+     "delta_vs_thr": 0.21846999999999994,
+     "ci95": [
+      0.20232373999999992,
+      0.23512572999999995
+     ]
+    }
+   }
+  },
+  "share_thr": {
+   "FitzpatrickClean": {
+    "estimate": 0.936528181841359,
+    "ci95": [
+     0.9320464564499625,
+     0.9409419607949222
+    ]
+   },
+   "Fitzpatrick": {
+    "estimate": 0.8743074290080622,
+    "ci95": [
+     0.8673294325863402,
+     0.8814588925134194
+    ]
+   },
+   "CIFAR100": {
+    "estimate": 0.9929407659832651,
+    "ci95": [
+     0.9926435596338109,
+     0.9932267417674969
+    ]
+   }
+  },
+  "hypotheses": {
+   "FitzpatrickClean": {
+    "H1_share_thr_at_least_0.5": true,
+    "H2_delta_below_zero_at_rho0_above_at_rho1": true,
+    "H2_discordant_floor": true,
+    "H3_non_decreasing": true,
+    "crossover_rho": 1.0
+   },
+   "Fitzpatrick": {
+    "H1_share_thr_at_least_0.5": true,
+    "H2_delta_below_zero_at_rho0_above_at_rho1": true,
+    "H2_discordant_floor": true,
+    "H3_non_decreasing": true,
+    "crossover_rho": 1.0
+   },
+   "CIFAR100": {
+    "H1_share_thr_at_least_0.5": true,
+    "H2_delta_below_zero_at_rho0_above_at_rho1": true,
+    "H2_discordant_floor": true,
+    "H3_non_decreasing": true,
+    "crossover_rho": 0.5
+   }
+  }
+ },
+ "notes": [
+  "Bootstrap intervals use this validator's own resampling (numpy default_rng(0), one index matrix per interval); they are compared with a tolerance, point estimates and counts with 1e-9.",
+  "Units rebuilt from the released softmax arrays: [0, 49, 100, 150, 199] on each dataset."
+ ]
+}

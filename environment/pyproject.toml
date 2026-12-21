@@ -1,0 +1,18 @@
+[project]
+name = "udcp-replay"
+version = "0.1.0"
+description = "Environment for replaying and stress-testing utility-directed conformal prediction from released model outputs"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy==1.26.4",
+    "pandas==2.2.1",
+    "scipy==1.13.1",
+    "scikit-learn==1.4.1.post1",
+    "tqdm==4.66.3",
+    "python-dotenv==1.0.1",
+    "pyarrow==16.1.0",
+    "pytest==8.3.3",
+]
+
+[tool.uv]
+package = false

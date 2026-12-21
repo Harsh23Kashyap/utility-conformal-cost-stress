@@ -1,0 +1,192 @@
+{
+ "n_dev_pairs": 20,
+ "cohort_size": 200,
+ "datasets": {
+  "FitzpatrickClean": {
+   "seconds_per_pair": 0.257,
+   "mean_true_cost": {
+    "base": 35.82309941520468,
+    "thr": 19.962280701754384,
+    "ratio_rho0.0": 18.963859649122806,
+    "penalized_rho0.0": 20.82929824561404,
+    "ratio_rho0.25": 19.173859649122807,
+    "penalized_rho0.25": 20.89157894736842,
+    "ratio_rho0.5": 19.6866081871345,
+    "penalized_rho0.5": 20.91146198830409,
+    "ratio_rho1.0": 20.41298245614035,
+    "penalized_rho1.0": 21.09005847953216
+   },
+   "mean_coverage": {
+    "base": 0.89906432748538,
+    "thr": 0.8987719298245613,
+    "ratio_rho0.0": 0.8987719298245613,
+    "penalized_rho0.0": 0.8995906432748537,
+    "ratio_rho0.25": 0.8987719298245613,
+    "penalized_rho0.25": 0.8997660818713451,
+    "ratio_rho0.5": 0.8992397660818712,
+    "penalized_rho0.5": 0.900701754385965,
+    "ratio_rho1.0": 0.8981286549707601,
+    "penalized_rho1.0": 0.9005847953216375
+   },
+   "ordering_base_gt_penalized_gt_ratio_at_rho0": true,
+   "share_thr": 0.9407789991432329,
+   "ratio_rho0.0": {
+    "share": 1.0,
+    "delta_vs_thr_mean": -0.9984210526315792,
+    "delta_vs_thr_sd": 0.4836871951691742,
+    "projected_halfwidth_delta_at_cohort": 0.06703562515273594,
+    "projected_halfwidth_share_at_cohort": 0.00397619501726294,
+    "mde_delta_at_cohort_80pct_power": 0.09576517878962276
+   },
+   "penalized_rho0.0": {
+    "share": 0.8893521521507635,
+    "delta_vs_thr_mean": 0.8670175438596491,
+    "delta_vs_thr_sd": 0.5436588687388928,
+    "projected_halfwidth_delta_at_cohort": 0.07534727505654573,
+    "projected_halfwidth_share_at_cohort": 0.004469197668576526,
+    "mde_delta_at_cohort_80pct_power": 0.1076389643664939
+   },
+   "ratio_rho0.25": {
+    "share": 0.9875439223290196,
+    "delta_vs_thr_mean": -0.7884210526315789,
+    "delta_vs_thr_sd": 0.5154604204819392,
+    "projected_halfwidth_delta_at_cohort": 0.07143916951618548,
+    "projected_halfwidth_share_at_cohort": 0.004237389734495017,
+    "mde_delta_at_cohort_80pct_power": 0.10205595645169353
+   },
+   "penalized_rho0.25": {
+    "share": 0.8856579937771644,
+    "delta_vs_thr_mean": 0.9292982456140347,
+    "delta_vs_thr_sd": 0.6461557220774533,
+    "projected_halfwidth_delta_at_cohort": 0.08955261418555766,
+    "projected_halfwidth_share_at_cohort": 0.005311782466355535,
+    "mde_delta_at_cohort_80pct_power": 0.12793230597936806
+   },
+   "ratio_rho0.5": {
+    "share": 0.9571304193997081,
+    "delta_vs_thr_mean": -0.2756725146198832,
+    "delta_vs_thr_sd": 0.6119210968078383,
+    "projected_halfwidth_delta_at_cohort": 0.08480793719237073,
+    "projected_halfwidth_share_at_cohort": 0.005030353584684817,
+    "mde_delta_at_cohort_80pct_power": 0.12115419598910103
+   },
+   "penalized_rho0.5": {
+    "share": 0.8844786380522595,
+    "delta_vs_thr_mean": 0.9491812865497076,
+    "delta_vs_thr_sd": 0.5056617665205728,
+    "projected_halfwidth_delta_at_cohort": 0.07008114536231928,
+    "projected_halfwidth_share_at_cohort": 0.004156838999544422,
+    "mde_delta_at_cohort_80pct_power": 0.1001159219461704
+   },
+   "ratio_rho1.0": {
+    "share": 0.9140457798142863,
+    "delta_vs_thr_mean": 0.4507017543859651,
+    "delta_vs_thr_sd": 0.7599609591184101,
+    "projected_halfwidth_delta_at_cohort": 0.10532521533541343,
+    "projected_halfwidth_share_at_cohort": 0.006247328871098397,
+    "mde_delta_at_cohort_80pct_power": 0.1504645933363049
+   },
+   "penalized_rho1.0": {
+    "share": 0.873885248687967,
+    "delta_vs_thr_mean": 1.127777777777778,
+    "delta_vs_thr_sd": 0.5127893343153321,
+    "projected_halfwidth_delta_at_cohort": 0.07106897586044335,
+    "projected_halfwidth_share_at_cohort": 0.004215431825308216,
+    "mde_delta_at_cohort_80pct_power": 0.10152710837206193
+   }
+  },
+  "Fitzpatrick": {
+   "seconds_per_pair": 0.53,
+   "mean_true_cost": {
+    "base": 86.70100436681223,
+    "thr": 67.03807860262009,
+    "ratio_rho0.0": 64.2358515283843,
+    "penalized_rho0.0": 72.848384279476,
+    "ratio_rho0.25": 64.8317903930131,
+    "penalized_rho0.25": 72.83454148471617,
+    "ratio_rho0.5": 65.93078602620086,
+    "penalized_rho0.5": 72.79266375545852,
+    "ratio_rho1.0": 68.14899563318777,
+    "penalized_rho1.0": 72.79829694323142
+   },
+   "mean_coverage": {
+    "base": 0.900873362445415,
+    "thr": 0.8994323144104802,
+    "ratio_rho0.0": 0.8996943231441048,
+    "penalized_rho0.0": 0.8997816593886462,
+    "ratio_rho0.25": 0.8997379912663754,
+    "penalized_rho0.25": 0.8998689956331878,
+    "ratio_rho0.5": 0.8993013100436681,
+    "penalized_rho0.5": 0.9001746724890829,
+    "ratio_rho1.0": 0.8996069868995633,
+    "penalized_rho1.0": 0.8994759825327512
+   },
+   "ordering_base_gt_penalized_gt_ratio_at_rho0": true,
+   "share_thr": 0.8752633870604059,
+   "ratio_rho0.0": {
+    "share": 1.0,
+    "delta_vs_thr_mean": -2.802227074235808,
+    "delta_vs_thr_sd": 1.252878068372054,
+    "projected_halfwidth_delta_at_cohort": 0.17364004131657332,
+    "projected_halfwidth_share_at_cohort": 0.00772930603078524,
+    "mde_delta_at_cohort_80pct_power": 0.248057201880819
+   },
+   "penalized_rho0.0": {
+    "share": 0.6166270128214099,
+    "delta_vs_thr_mean": 5.810305676855895,
+    "delta_vs_thr_sd": 1.6085077092200395,
+    "projected_halfwidth_delta_at_cohort": 0.22292779492094453,
+    "projected_halfwidth_share_at_cohort": 0.009923270788508217,
+    "mde_delta_at_cohort_80pct_power": 0.3184682784584922
+   },
+   "ratio_rho0.25": {
+    "share": 0.9734727438128338,
+    "delta_vs_thr_mean": -2.206288209606987,
+    "delta_vs_thr_sd": 1.2824500878642775,
+    "projected_halfwidth_delta_at_cohort": 0.1777385141177744,
+    "projected_halfwidth_share_at_cohort": 0.007911742928974973,
+    "mde_delta_at_cohort_80pct_power": 0.253912163025392
+   },
+   "penalized_rho0.25": {
+    "share": 0.6172432024756439,
+    "delta_vs_thr_mean": 5.79646288209607,
+    "delta_vs_thr_sd": 1.6124263031809343,
+    "projected_halfwidth_delta_at_cohort": 0.22347088433598775,
+    "projected_halfwidth_share_at_cohort": 0.00994744553679278,
+    "mde_delta_at_cohort_80pct_power": 0.31924412047998246
+   },
+   "ratio_rho0.5": {
+    "share": 0.9245527279512958,
+    "delta_vs_thr_mean": -1.1072925764192145,
+    "delta_vs_thr_sd": 1.1487262651863852,
+    "projected_halfwidth_delta_at_cohort": 0.1592053378407163,
+    "projected_halfwidth_share_at_cohort": 0.0070867685159206354,
+    "mde_delta_at_cohort_80pct_power": 0.22743619691530897
+   },
+   "penalized_rho0.5": {
+    "share": 0.6191073219658977,
+    "delta_vs_thr_mean": 5.754585152838427,
+    "delta_vs_thr_sd": 1.4695242341793495,
+    "projected_halfwidth_delta_at_cohort": 0.20366566801681246,
+    "projected_halfwidth_share_at_cohort": 0.009065848315459955,
+    "mde_delta_at_cohort_80pct_power": 0.29095095430973206
+   },
+   "ratio_rho1.0": {
+    "share": 0.8258127094461678,
+    "delta_vs_thr_mean": 1.1109170305676863,
+    "delta_vs_thr_sd": 1.2330108610437631,
+    "projected_halfwidth_delta_at_cohort": 0.17088658685965893,
+    "projected_halfwidth_share_at_cohort": 0.007606740452143619,
+    "mde_delta_at_cohort_80pct_power": 0.24412369551379842
+   },
+   "penalized_rho1.0": {
+    "share": 0.6188565697091274,
+    "delta_vs_thr_mean": 5.760218340611354,
+    "delta_vs_thr_sd": 1.4273789904728273,
+    "projected_halfwidth_delta_at_cohort": 0.19782463524336275,
+    "projected_halfwidth_share_at_cohort": 0.008805844174136764,
+    "mde_delta_at_cohort_80pct_power": 0.28260662177623247
+   }
+  }
+ }
+}

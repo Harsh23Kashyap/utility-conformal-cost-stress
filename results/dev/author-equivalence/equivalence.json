@@ -1,0 +1,27 @@
+{
+ "config": {
+  "probabilities_ids": [
+   "init_scores_fitzpatrick_clean"
+  ],
+  "lambdas": [
+   0,
+   0.01
+  ],
+  "alphas": [
+   0.1
+  ],
+  "loss_functions": [
+   "Cumulative",
+   "MarginalMax",
+   "NeymanPearson"
+  ],
+  "n_trials": 2
+ },
+ "rows_authors": 12,
+ "rows_ours": 12,
+ "rows_matched": 12,
+ "max_abs_diff_sum_penalties_mean": 0.0,
+ "max_abs_diff_coverage": 0.0,
+ "passed": true,
+ "author_seconds": 97.908
+}

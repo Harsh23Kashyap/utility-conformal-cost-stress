@@ -1,0 +1,166 @@
+{
+ "pairs": [
+  {
+   "name": "light text on bg",
+   "fg": "#101512",
+   "bg": "#f8fbf9",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on bg",
+   "fg": "#555d57",
+   "bg": "#f8fbf9",
+   "kind": "text"
+  },
+  {
+   "name": "light link on bg",
+   "fg": "#4e6856",
+   "bg": "#f8fbf9",
+   "kind": "text"
+  },
+  {
+   "name": "light control border on bg",
+   "fg": "#737b75",
+   "bg": "#f8fbf9",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on bg",
+   "fg": "#4e6856",
+   "bg": "#f8fbf9",
+   "kind": "ui"
+  },
+  {
+   "name": "light text on surface",
+   "fg": "#101512",
+   "bg": "#f1f4f2",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on surface",
+   "fg": "#555d57",
+   "bg": "#f1f4f2",
+   "kind": "text"
+  },
+  {
+   "name": "light link on surface",
+   "fg": "#4e6856",
+   "bg": "#f1f4f2",
+   "kind": "text"
+  },
+  {
+   "name": "light control border on surface",
+   "fg": "#737b75",
+   "bg": "#f1f4f2",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on surface",
+   "fg": "#4e6856",
+   "bg": "#f1f4f2",
+   "kind": "ui"
+  },
+  {
+   "name": "light label on accent fill",
+   "fg": "#101512",
+   "bg": "#98b3a0",
+   "kind": "text"
+  },
+  {
+   "name": "light cost 3 block on ground",
+   "fg": "#4e6856",
+   "bg": "#f8fbf9",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink on cost 1 block",
+   "fg": "#101512",
+   "bg": "#d3e0d7",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on bg",
+   "fg": "#f8fbf9",
+   "bg": "#101512",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on bg",
+   "fg": "#9fa7a1",
+   "bg": "#101512",
+   "kind": "text"
+  },
+  {
+   "name": "dark link on bg",
+   "fg": "#98b3a0",
+   "bg": "#101512",
+   "kind": "text"
+  },
+  {
+   "name": "dark control border on bg",
+   "fg": "#737b75",
+   "bg": "#101512",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on bg",
+   "fg": "#98b3a0",
+   "bg": "#101512",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text on surface",
+   "fg": "#f8fbf9",
+   "bg": "#1c221e",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on surface",
+   "fg": "#9fa7a1",
+   "bg": "#1c221e",
+   "kind": "text"
+  },
+  {
+   "name": "dark link on surface",
+   "fg": "#98b3a0",
+   "bg": "#1c221e",
+   "kind": "text"
+  },
+  {
+   "name": "dark control border on surface",
+   "fg": "#737b75",
+   "bg": "#1c221e",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on surface",
+   "fg": "#98b3a0",
+   "bg": "#1c221e",
+   "kind": "ui"
+  },
+  {
+   "name": "dark label on accent fill",
+   "fg": "#101512",
+   "bg": "#98b3a0",
+   "kind": "text"
+  },
+  {
+   "name": "dark cost 3 block on ground",
+   "fg": "#b8ccbe",
+   "bg": "#101512",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink on cost 1 block",
+   "fg": "#f8fbf9",
+   "bg": "#3e5345",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent marks on ground",
+   "fg": "#98b3a0",
+   "bg": "#101512",
+   "kind": "ui"
+  }
+ ]
+}

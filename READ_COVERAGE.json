@@ -1,0 +1,173 @@
+{
+ "paper": {
+  "title": "Utility-Directed Conformal Prediction: A Decision-Aware Framework for Actionable Uncertainty Quantification",
+  "version": "arXiv:2410.01767v2 (28 Feb 2025), ICLR 2025 camera-ready",
+  "url": "https://arxiv.org/abs/2410.01767v2",
+  "pdf_sha256": "4f0984da23129e30aca12b18da24ffe9ff409a9e6a9484c37d30e955595d556c"
+ },
+ "pages_total": 21,
+ "pages_read": 21,
+ "figures_total": 8,
+ "figures_inspected": [
+  {
+   "figure": "Figure 1",
+   "page": 3,
+   "how": "rendered page image"
+  },
+  {
+   "figure": "Figure 2",
+   "page": 4,
+   "how": "rendered page image"
+  },
+  {
+   "figure": "Figure 3",
+   "page": 9,
+   "how": "rendered page image"
+  },
+  {
+   "figure": "Figure 4",
+   "page": 10,
+   "how": "rendered page image"
+  },
+  {
+   "figure": "Figure 5",
+   "page": 10,
+   "how": "rendered page image"
+  },
+  {
+   "figure": "Figure 6",
+   "page": 17,
+   "how": "rendered page image"
+  },
+  {
+   "figure": "Figure 7",
+   "page": 18,
+   "how": "rendered page image"
+  },
+  {
+   "figure": "Figure 8",
+   "page": 21,
+   "how": "rendered page image"
+  }
+ ],
+ "tables_total": 14,
+ "sources_read": [
+  "arXiv source bundle: abstract.tex, body.tex, appendix.tex, iclr2025.tex",
+  "PDF text of all 21 pages"
+ ],
+ "code": {
+  "repo": "https://github.com/cmpatino/utility_driven_prediction",
+  "commit": "f584ba664bdf9b965e91bfc363dc0dc40a602be5",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 100
+   },
+   {
+    "path": "requirements.txt",
+    "lines": 103
+   },
+   {
+    "path": "pyproject.toml",
+    "lines": 38
+   },
+   {
+    "path": "src/main.py",
+    "lines": 266
+   },
+   {
+    "path": "src/losses.py",
+    "lines": 421
+   },
+   {
+    "path": "src/datasets.py",
+    "lines": 515
+   },
+   {
+    "path": "src/utils.py",
+    "lines": 129
+   },
+   {
+    "path": "src/hierarchies.py",
+    "lines": 124
+   },
+   {
+    "path": "src/download_artifacts.py",
+    "lines": 19
+   },
+   {
+    "path": "src/configs/cifar.json",
+    "lines": 19
+   },
+   {
+    "path": "src/configs/fitzpatrick.json",
+    "lines": 20
+   },
+   {
+    "path": "src/configs/imagenet.json",
+    "lines": 19
+   },
+   {
+    "path": "src/configs/inaturalist.json",
+    "lines": 19
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "src/bayesian_benchmark/losses.py",
+   "reason": "byte-identical to src/losses.py (diff empty); Bayesian comparison (Figure 6) is not reproduced"
+  },
+  {
+   "path": "src/bayesian_benchmark/datasets.py",
+   "reason": "byte-identical to src/datasets.py (diff empty)"
+  },
+  {
+   "path": "src/bayesian_benchmark/main.py",
+   "reason": "Bayesian benchmark driver (Figure 6), not the reproduced component"
+  },
+  {
+   "path": "src/bayesian_benchmark/train_classifier.py",
+   "reason": "trains the variational EfficientNet for Figure 6; needs images and GPU-scale training"
+  },
+  {
+   "path": "src/bayesian_benchmark/utils.py",
+   "reason": "byte-identical to src/utils.py (cmp)"
+  },
+  {
+   "path": "src/classifier_training/train_classifier.py",
+   "reason": "retrains EfficientNet-B0 on images; the study uses the released softmax outputs instead"
+  },
+  {
+   "path": "src/classifier_training/datasets.py",
+   "reason": "image loaders for classifier training only"
+  },
+  {
+   "path": "src/classifier_training/model_config.py",
+   "reason": "classifier training config only"
+  },
+  {
+   "path": "src/classifier_training/configs/*.json",
+   "reason": "classifier training configs only"
+  },
+  {
+   "path": "src/hierarchy_artifacts/*",
+   "reason": "data files (hierarchy arrays and JSON maps), used by the non-separable losses, not code"
+  },
+  {
+   "path": "Hugging Face checkpoints */model.pth",
+   "reason": "torch pickles; not needed for the reproduced table and not downloaded"
+  }
+ ],
+ "open_questions": [
+  "Which configuration (lambda grid, method list and order, n_trials) produced the published tables? The loop draws costs and splits from one seeded generator, so the order of configurations changes every draw.",
+  "How was the 'optimal lambda' in Tables 4, 5 and 6 chosen? None of the five Table 4 Penalized Conformal entries is the row minimum of Table 7, and the repository has no table-building script.",
+  "The paper selects lambda and then recalibrates on a fresh calibration set; main.py computes the quantile on one calibration fold for every lambda and has no recalibration step. Which procedure produced the tables?",
+  "Separable costs: the text says a uniform draw from {i/4 : i in [4]} per label; the code draws from {1, 2, 3} per block of labels (10 blocks, or 20 blocks of 5 for CIFAR-100). The table scale matches the code.",
+  "Figure 3 left panel shows bars near 6.1, 4.8 and 5.6 (Fitzpatrick) and 4.6, 4.4 and 3.3 (Fitzpatrick Clean), which are not on the scale of Table 4 (86.373, 72.986, 60.805 and 34.356, 22.257, 17.481) and order Penalized below Ratio on Fitzpatrick; Figure 7 top agrees with Table 4. Which is the intended separable result?",
+  "Table 3 states a 50/25/25 calibration/validation/test split; the code uses calibration sizes of 6,000 of 8,289 (Fitzpatrick) and 3,000 of 4,709 (Fitzpatrick Clean).",
+  "Is Base Conformal the Cumulative score with lambda 0 (the shipped configs include lambda 0)?",
+  "Table 7 prints 0.01 as both of its first two column headers; Tables 8 and 9 start at 0.001."
+ ]
+}
