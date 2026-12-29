@@ -328,18 +328,17 @@ footer.closing .wrap { display: grid; gap: 64px; align-content: start; }
 }
 @media (max-width: 639px) { #spread { --hm: 2; } }
 
-/* Limits: tabs over one fixed panel area */
+/* Keep tab changes steady without reserving two empty screens for the limits. */
+#limits { min-height: 0; }
 .tabs { margin-bottom: 16px; }
 .seg.tabs button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
-.tab-panels { height: 440px; border-top: 1px solid var(--hair); }
+.tab-panels { height: clamp(24rem, 48svh, 40rem); border-top: 1px solid var(--hair); }
 .tabs-lead { margin-bottom: 16px; }
-@media (min-width: 640px) and (max-width: 1023px) { #limits { --h: 2; } .tab-panels { height: 640px; } }
 .tab-pane { height: 100%; overflow-y: auto; padding: 8px 0 0; }
 .tab-pane:focus-visible { outline-offset: -3px; }
 .tab-pane ul, .tab-pane ol { margin: 0; padding: 0; list-style: none; }
 .tab-pane li { padding: 8px 0; border-bottom: 1px solid var(--hair); }
 .claim-list li { font-size: var(--t-small); }
-@media (max-width: 639px) { .tab-panels { height: 640px; } }
 
 /* Replay table: the paper's rows in the muted role */
 .replay tr td { color: var(--ink); }
@@ -374,6 +373,7 @@ footer.closing .wrap { display: grid; gap: 64px; align-content: start; }
 .mt--two th:first-child, .mt--two td:first-child { width: 50%; }
 .mt--rho th:first-child, .mt--rho td:first-child { width: 25%; }
 .tab-panels { border-top: 0; }
+@media (max-width: 639px) { .tab-panels { height: 40rem; } }
 @media (max-width: 1279px) and (min-width: 1024px) { :root { --t-h2: 2rem; } }
 
 /* Cost-spread sweep: four panels, one per spread, each on its own scale */
