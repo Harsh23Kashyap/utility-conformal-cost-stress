@@ -1,5 +1,9 @@
 # Cost errors in utility-directed conformal prediction
 
+[Open the website](https://harsh-conformal-costs.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/utility-conformal-cost-stress)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md) · [Release notes](SOURCE_RELEASE_NOTES.md)
+
 A replay and stress test of "Utility-Directed Conformal Prediction: A Decision-Aware Framework for Actionable Uncertainty Quantification" (Cortes-Gomez, Patino, Byun, Wu, Horvitz, Wilder; ICLR 2025; arXiv:2410.01767v2), run on the authors' released EfficientNet-B0 softmax outputs.
 
 ## Question
