@@ -195,21 +195,12 @@ function evidence(data: Data): string {
     counts.set(k, [...(counts.get(k) ?? []), c.id]);
   }
   const rows = [...counts.entries()].sort((a, b) => b[1].length - a[1].length);
-  const max = rows[0][1].length, w = 560, lineH = 18, gap = 24, L = 0, barW = 320, per = 10;
-  // the claim ids wrap ten to a line, so a long label never runs past the panel
-  const lines = rows.map(([label, ids]) => { const out: string[] = []; for (let k = 0; k < ids.length; k += per) out.push(ids.slice(k, k + per).join(", ")); out[0] = `${label}: ${out[0]}`; return out; });
-  const h = rows.reduce((t, _, i) => t + lines[i].length * lineH + 16 + gap, 0);
-  let s = `<svg class="chart" viewBox="0 0 ${w} ${h}" aria-hidden="true">`;
-  let yy = 0;
-  rows.forEach(([, ids], i) => {
-    const bw = Math.max(4, (ids.length / max) * barW);
-    lines[i].forEach((t, k) => { s += `<text class="lab" x="${L}" y="${yy + 14 + k * lineH}">${esc(t)}</text>`; });
-    const yb = yy + lines[i].length * lineH + 2;
-    s += `<rect class="bar bar--ratio" x="${L}" y="${yb}" width="${bw.toFixed(1)}" height="10" rx="2"/>`;
-    s += `<text class="bar-value" x="${(L + bw + 8).toFixed(1)}" y="${yb + 10}">${ids.length} of ${data.claims.length}</text>`;
-    yy += lines[i].length * lineH + 16 + gap;
-  });
-  return `<h3>The ${data.claims.length} claims on this page by evidence label</h3>` + s + `</svg>`;
+  return `<h3>The ${data.claims.length} claims on this page by evidence label</h3>
+    <ul class="evidence-rows">${rows.map(([label, ids]) => `<li data-evidence-label="${esc(label)}">
+      <p class="evidence-label"><span>${esc(label)}</span><span class="num">${ids.length} of ${data.claims.length}</span></p>
+      <div class="evidence-track" aria-hidden="true"><span style="width:${ids.length / data.claims.length * 100}%"></span></div>
+      <p class="evidence-ids">${esc(ids.join(", "))}</p>
+    </li>`).join("")}</ul>`;
 }
 
 function renderStatic(data: Data): void {
