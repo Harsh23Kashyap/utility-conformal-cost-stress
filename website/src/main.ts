@@ -356,7 +356,7 @@ function renderApp(data: Data): void {
   let playing = false;
   const playback = new Playback(data.rhos.length, 1200, (i) => { st.rho = i; update(); }, (s) => {
     playing = s === "playing";
-    playState.textContent = s === "playing" ? "Playback playing" : s === "paused" ? "Playback paused" : "Playback done: every block re-drawn";
+    playState.textContent = s === "playing" ? "Playing the error levels" : s === "paused" ? "Playback paused" : "Playback done: every block re-drawn";
     playLabel.textContent = s === "playing" ? "Pause" : "Play the four error levels";
   });
   playBtn.addEventListener("click", () => {
@@ -368,7 +368,7 @@ function renderApp(data: Data): void {
     playBtn.hidden = reducedMotion.matches;
     if (reducedMotion.matches) {
       playback.pause();
-      playState.textContent = "Motion is reduced: pick an error level directly";
+      playState.textContent = "Reduced motion is enabled. Choose an error level directly.";
     }
   };
   reducedMotion.addEventListener("change", applyMotion);
