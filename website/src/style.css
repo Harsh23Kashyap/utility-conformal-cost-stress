@@ -293,6 +293,7 @@ footer.closing .wrap { display: grid; gap: 64px; align-content: start; }
 .app-actions { margin-top: 32px; }
 .app-status { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 8px; }
 .app-status .status { margin: 0; }
+#export-status { min-inline-size: 0; overflow-wrap: anywhere; }
 .app-status .status:empty { display: none; }
 .mt-gap { margin-top: 32px; }
 #status { margin: 0 0 16px; }
