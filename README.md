@@ -61,7 +61,7 @@ cd website && npm ci && npm run build && npm run check && npm run preview
 
 ## Evidence labels
 
-`released-output replay` for the Table 4 numbers, `clean rerun` for the sealed study and the sweep, `separately implemented local validation` for validate/, `actual local execution` for the post hoc summaries, `locally QA checked` for the site, `awaiting deployment` for any hosted copy.
+`released-output replay` for the Table 4 numbers, `clean rerun` for the sealed study and the sweep, `separately implemented local validation` for validate/, `actual local execution` for the post hoc summaries, `locally QA checked` for the site, [public website](https://harsh-conformal-costs.dhruv249983.chatgpt.site) for the hosted copy.
 
 ## Limits
 
